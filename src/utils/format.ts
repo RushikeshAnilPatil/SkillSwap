@@ -29,6 +29,15 @@ export function formatTimeRange(startTime: number, endTime: number): string {
   return `${datePart} · ${startStr} – ${endStr}`;
 }
 
+export function formatShortSlot(startTime: number): string {
+  return new Intl.DateTimeFormat('en-IN', {
+    weekday: 'short',
+    day: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+  }).format(new Date(startTime));
+}
+
 export function formatRelativeToNow(ts: number, now: number = Date.now()): string {
   const diffMs = ts - now;
   const absMins = Math.round(Math.abs(diffMs) / 60_000);
@@ -47,32 +56,22 @@ export function formatRelativeToNow(ts: number, now: number = Date.now()): strin
 }
 
 export const CATEGORY_COLORS: Record<string, string> = {
-  Programming:
-    'bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800',
-  Music:
-    'bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800',
-  Design:
-    'bg-fuchsia-50 text-fuchsia-700 border-fuchsia-200 dark:bg-fuchsia-950/60 dark:text-fuchsia-300 dark:border-fuchsia-800',
-  Academics:
-    'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800',
-  Languages:
-    'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800',
-  Productivity:
-    'bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-800',
+  Programming: 'bg-[#5E6AD2]/15 text-[#9AA4F8] border-[#5E6AD2]/30',
+  Music: 'bg-rose-500/10 text-rose-400 border-rose-500/20',
+  Design: 'bg-fuchsia-500/10 text-fuchsia-400 border-fuchsia-500/20',
+  Academics: 'bg-amber-500/10 text-amber-400 border-amber-500/20',
+  Languages: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
+  Productivity: 'bg-sky-500/10 text-sky-400 border-sky-500/20',
 };
 
-const CUSTOM_CATEGORY_COLOR =
-  'bg-teal-50 text-teal-700 border-teal-200 dark:bg-teal-950/60 dark:text-teal-300 dark:border-teal-800';
+const CUSTOM_CATEGORY_COLOR = 'bg-teal-500/10 text-teal-400 border-teal-500/20';
 
 export function getCategoryColor(category: SkillCategory): string {
   return CATEGORY_COLORS[category] ?? CUSTOM_CATEGORY_COLOR;
 }
 
 export const LEVEL_COLORS: Record<SkillLevel, string> = {
-  Beginner:
-    'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300',
-  Intermediate:
-    'bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300',
-  Advanced:
-    'bg-purple-50 text-purple-700 dark:bg-purple-950/60 dark:text-purple-300',
+  Beginner: 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20',
+  Intermediate: 'bg-amber-500/10 text-amber-400 border border-amber-500/20',
+  Advanced: 'bg-purple-500/10 text-purple-400 border border-purple-500/20',
 };

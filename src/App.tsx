@@ -19,12 +19,7 @@ import {
   ApiRequestError,
   fetchState,
 } from './api/client';
-import {
-  loadAppState,
-  resetAppState,
-  saveAppState,
-  THEME_STORAGE_KEY,
-} from './utils/storage';
+import { loadAppState, resetAppState, saveAppState } from './utils/storage';
 import { ActiveTab, Navbar } from './components/Navbar';
 import { MarketplaceView } from './components/MarketplaceView';
 import { BookingModal } from './components/BookingModal';
@@ -45,13 +40,6 @@ export function App() {
   const [activeTab, setActiveTab] = useState<ActiveTab>('marketplace');
   const [bookingOffer, setBookingOffer] = useState<SkillOffer | null>(null);
   const [toast, setToast] = useState<ToastState | null>(null);
-  const [darkMode, setDarkMode] = useState<boolean>(() => {
-    try {
-      return localStorage.getItem(THEME_STORAGE_KEY) === 'dark';
-    } catch {
-      return false;
-    }
-  });
 
   useEffect(() => {
     let cancelled = false;
@@ -68,20 +56,6 @@ export function App() {
       cancelled = true;
     };
   }, []);
-
-  useEffect(() => {
-    const root = document.documentElement;
-    if (darkMode) {
-      root.classList.add('dark');
-    } else {
-      root.classList.remove('dark');
-    }
-    try {
-      localStorage.setItem(THEME_STORAGE_KEY, darkMode ? 'dark' : 'light');
-    } catch {
-      // ignore
-    }
-  }, [darkMode]);
 
   useEffect(() => {
     if (!toast) return;
@@ -129,7 +103,6 @@ export function App() {
         setToast({ type: 'error', message: err.message });
         return { ok: false, error: err.message };
       }
-      // Fallback to local engine if backend unreachable
       const res = bookSession(state, activeMember.id, offerId, slotId);
       if (!res.ok) {
         setToast({ type: 'error', message: res.error });
@@ -252,7 +225,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+    <div className="min-h-screen bg-[#0B0C0E] text-[#F4F5F7]">
       <Navbar
         activeTab={activeTab}
         onTabChange={setActiveTab}
@@ -264,8 +237,6 @@ export function App() {
         }}
         activeBookingsCount={activeBookingsCount}
         mentorPendingCount={mentorPendingCount}
-        darkMode={darkMode}
-        onToggleDarkMode={() => setDarkMode((d) => !d)}
         onResetDemo={handleResetDemo}
       />
 
@@ -274,17 +245,17 @@ export function App() {
         <div className="mx-auto max-w-7xl px-4 pt-4 sm:px-6 lg:px-8">
           <div
             role="status"
-            className={`flex items-center justify-between gap-3 rounded-xl border px-4 py-3 text-sm font-medium shadow-sm ${
+            className={`flex items-center justify-between gap-3 rounded-xl border px-4 py-2.5 text-xs font-medium ${
               toast.type === 'success'
-                ? 'border-emerald-200 bg-emerald-50 text-emerald-900 dark:border-emerald-900/60 dark:bg-emerald-950/70 dark:text-emerald-200'
-                : 'border-rose-200 bg-rose-50 text-rose-900 dark:border-rose-900/60 dark:bg-rose-950/70 dark:text-rose-200'
+                ? 'border-emerald-500/20 bg-emerald-500/10 text-emerald-400'
+                : 'border-rose-500/20 bg-rose-500/10 text-rose-400'
             }`}
           >
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-2">
               {toast.type === 'success' ? (
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                <CheckCircle2 className="h-4 w-4 shrink-0" />
               ) : (
-                <AlertCircle className="h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400" />
+                <AlertCircle className="h-4 w-4 shrink-0" />
               )}
               <span>{toast.message}</span>
             </div>
@@ -292,9 +263,9 @@ export function App() {
               type="button"
               onClick={() => setToast(null)}
               aria-label="Dismiss notification"
-              className="rounded-lg p-1 opacity-70 hover:opacity-100"
+              className="rounded-md p-1 opacity-70 hover:opacity-100"
             >
-              <X className="h-4 w-4" />
+              <X className="h-3.5 w-3.5" />
             </button>
           </div>
         </div>
@@ -307,7 +278,9 @@ export function App() {
             offers={state.offers}
             slots={state.slots}
             sessions={state.sessions}
+            members={state.members}
             activeMember={activeMember}
+            onConfirmBooking={handleConfirmBooking}
             onSelectOfferToBook={(offer) => setBookingOffer(offer)}
             onSelfBookingAttempt={handleSelfBookingAttempt}
           />
@@ -351,7 +324,7 @@ export function App() {
 
       {/* PW IOI Roll Number Fixed Corner Badge */}
       <div
-        className="fixed bottom-4 right-4 z-50 rounded-full border border-indigo-200 bg-white/95 px-3.5 py-1.5 text-xs font-bold tracking-wide text-indigo-700 shadow-lg backdrop-blur-md dark:border-indigo-700 dark:bg-slate-900/95 dark:text-indigo-300"
+        className="fixed bottom-4 right-4 z-50 rounded-lg border border-white/[0.12] bg-[#121417]/90 px-3 py-1.5 font-mono text-xs text-[#8A8F98] backdrop-blur"
         aria-label="PW IOI Roll Number"
       >
         PW IOI Roll No: 2601040038

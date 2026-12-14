@@ -7,6 +7,7 @@ import {
   Coins,
   Download,
   Gift,
+  Lock,
   RefreshCw,
 } from 'lucide-react';
 import { AppState, LedgerEntryType, Member } from '../types/skillswap';
@@ -21,23 +22,23 @@ interface WalletViewProps {
 const TYPE_BADGE: Record<LedgerEntryType, { label: string; style: string; icon: React.ReactNode }> = {
   Initial: {
     label: 'Initial',
-    style: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300',
-    icon: <Gift className="h-3.5 w-3.5" />,
+    style: 'border border-white/[0.1] bg-white/[0.05] text-[#8A8F98]',
+    icon: <Gift className="h-3 w-3" />,
   },
   Booking: {
     label: 'Booking',
-    style: 'bg-rose-50 text-rose-700 dark:bg-rose-950/70 dark:text-rose-300',
-    icon: <ArrowUpRight className="h-3.5 w-3.5" />,
+    style: 'border border-rose-500/20 bg-rose-500/10 text-rose-400',
+    icon: <ArrowUpRight className="h-3 w-3" />,
   },
   Refund: {
     label: 'Refund',
-    style: 'bg-amber-50 text-amber-700 dark:bg-amber-950/70 dark:text-amber-300',
-    icon: <RefreshCw className="h-3.5 w-3.5" />,
+    style: 'border border-amber-500/20 bg-amber-500/10 text-amber-400',
+    icon: <RefreshCw className="h-3 w-3" />,
   },
   Earning: {
     label: 'Earning',
-    style: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300',
-    icon: <ArrowDownLeft className="h-3.5 w-3.5" />,
+    style: 'border border-emerald-500/20 bg-emerald-500/10 text-emerald-400',
+    icon: <ArrowDownLeft className="h-3 w-3" />,
   },
 };
 
@@ -47,7 +48,14 @@ export const WalletView: React.FC<WalletViewProps> = ({ state, activeMember }) =
     .filter((e) => e.memberId === activeMember.id)
     .sort((a, b) => b.timestamp - a.timestamp);
 
-  // Leaderboard of top mentors by completed sessions
+  const lockedEscrowed = state.sessions
+    .filter((s) => s.learnerId === activeMember.id && s.status === 'Booked')
+    .reduce((acc, s) => acc + s.creditCost, 0);
+
+  const totalEarned = memberEntries
+    .filter((e) => e.type === 'Earning')
+    .reduce((acc, e) => acc + e.amount, 0);
+
   const mentorLeaderboard = state.members
     .map((m) => {
       const completed = state.sessions.filter(
@@ -86,82 +94,67 @@ export const WalletView: React.FC<WalletViewProps> = ({ state, activeMember }) =
 
   return (
     <div className="space-y-6">
-      {/* Wallet Summary Cards */}
-      <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-2xl border border-indigo-200 bg-indigo-600 p-5 text-white shadow-sm dark:border-indigo-800">
+      {/* 3 Equal-Height KPI Cards */}
+      <section className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div className="flex flex-col justify-between rounded-xl border border-[#5E6AD2]/30 bg-[#121417] p-5">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-indigo-100">
-              Current Balance
+            <span className="text-xs font-medium text-[#8A8F98]">Available Credits</span>
+            <Coins className="h-4 w-4 text-[#7B86E8]" />
+          </div>
+          <div className="tabular-nums mt-3 text-3xl font-semibold tracking-tight text-[#F4F5F7]">
+            {activeMember.balance} <span className="text-base font-normal text-[#8A8F98]">cr</span>
+          </div>
+          <div className="tabular-nums mt-2 flex items-center gap-1.5 text-[11px] text-emerald-400">
+            <CheckCircle2 className="h-3.5 w-3.5" />
+            <span>
+              {summary.isReconciled ? 'Reconciled' : 'Mismatch'} · {summary.startingCredits} + ({summary.netTransactions}) = {summary.computedBalance}
             </span>
-            <Coins className="h-5 w-5 text-indigo-200" />
-          </div>
-          <div className="mt-2 text-3xl font-extrabold">{activeMember.balance} credits</div>
-          <div className="mt-1 text-xs text-indigo-100">{activeMember.name}</div>
-        </div>
-
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-          <div className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            Starting Credits
-          </div>
-          <div className="mt-2 text-2xl font-bold text-slate-900 dark:text-white">
-            +{summary.startingCredits} cr
-          </div>
-          <div className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-            New member allocation
           </div>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-          <div className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            Net Transactions
+        <div className="flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#121417] p-5">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-medium text-[#8A8F98]">Locked / Escrowed</span>
+            <Lock className="h-4 w-4 text-amber-400" />
           </div>
-          <div
-            className={`mt-2 text-2xl font-bold ${
-              summary.netTransactions >= 0
-                ? 'text-emerald-600 dark:text-emerald-400'
-                : 'text-rose-600 dark:text-rose-400'
-            }`}
-          >
-            {summary.netTransactions >= 0
-              ? `+${summary.netTransactions}`
-              : summary.netTransactions}{' '}
-            cr
+          <div className="tabular-nums mt-3 text-3xl font-semibold tracking-tight text-amber-400">
+            {lockedEscrowed} <span className="text-base font-normal text-[#8A8F98]">cr</span>
           </div>
-          <div className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-            Bookings, refunds & earnings
+          <div className="mt-2 text-[11px] text-[#5E626A]">
+            Held in active upcoming bookings
           </div>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-          <div className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            Ledger Integrity
+        <div className="flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#121417] p-5">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-medium text-[#8A8F98]">Total Earned</span>
+            <ArrowDownLeft className="h-4 w-4 text-emerald-400" />
           </div>
-          <div className="mt-2 flex items-center gap-2 text-lg font-bold text-emerald-600 dark:text-emerald-400">
-            <CheckCircle2 className="h-5 w-5" />
-            {summary.isReconciled ? 'Reconciled' : 'Mismatch'}
+          <div className="tabular-nums mt-3 text-3xl font-semibold tracking-tight text-emerald-400">
+            +{totalEarned} <span className="text-base font-normal text-[#8A8F98]">cr</span>
           </div>
-          <div className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-            {summary.startingCredits} + ({summary.netTransactions}) = {summary.computedBalance} cr
+          <div className="mt-2 text-[11px] text-[#5E626A]">
+            Credited after completed mentor sessions
           </div>
         </div>
       </section>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-        {/* Complete Transaction Ledger */}
-        <section className="lg:col-span-2 rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 p-5 dark:border-slate-800">
+        {/* Transaction Ledger */}
+        <section className="lg:col-span-2 rounded-xl border border-white/[0.08] bg-[#121417]">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] p-5">
             <div>
-              <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+              <h2 className="text-sm font-semibold tracking-tight text-[#F4F5F7]">
                 Transaction Ledger
               </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                Every credit spent, refunded, or earned for {activeMember.name}
+              <p className="mt-0.5 text-xs text-[#8A8F98]">
+                Complete audit trail of credits spent, refunded, and earned for {activeMember.name}
               </p>
             </div>
             <button
               type="button"
               onClick={handleExportCsv}
-              className="flex items-center gap-1.5 rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+              className="flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#0B0C0E] px-3 py-1.5 text-xs font-medium text-[#8A8F98] hover:border-white/[0.16] hover:text-[#F4F5F7] transition-colors"
             >
               <Download className="h-3.5 w-3.5" />
               Export CSV
@@ -169,48 +162,46 @@ export const WalletView: React.FC<WalletViewProps> = ({ state, activeMember }) =
           </div>
 
           {memberEntries.length === 0 ? (
-            <div className="p-8 text-center text-sm text-slate-500 dark:text-slate-400">
+            <div className="p-8 text-center text-xs text-[#8A8F98]">
               No ledger transactions recorded yet.
             </div>
           ) : (
-            <div className="divide-y divide-slate-100 dark:divide-slate-800">
+            <div className="divide-y divide-white/[0.06]">
               {memberEntries.map((entry) => {
                 const badge = TYPE_BADGE[entry.type];
                 const isPositive = entry.amount > 0;
                 return (
                   <div
                     key={entry.id}
-                    className="flex flex-col gap-2 px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between"
+                    className="flex flex-col gap-2 px-5 py-3.5 transition-colors hover:bg-[#181B20] sm:flex-row sm:items-center sm:justify-between"
                   >
                     <div className="min-w-0 space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
                         <span
-                          className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold ${badge.style}`}
+                          className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-medium ${badge.style}`}
                         >
                           {badge.icon}
                           {badge.label}
                         </span>
                         {entry.sessionId && (
-                          <span className="rounded-md bg-slate-100 px-2 py-0.5 font-mono text-xs font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                          <span className="tabular-nums rounded border border-white/[0.08] bg-[#0B0C0E] px-1.5 py-0.5 font-mono text-[11px] font-medium text-[#F4F5F7]">
                             {entry.sessionId}
                           </span>
                         )}
-                        <span className="text-xs text-slate-400">
+                        <span className="tabular-nums text-[11px] text-[#5E626A]">
                           {formatDateTime(entry.timestamp)}
                         </span>
                       </div>
-                      <p className="text-sm text-slate-800 dark:text-slate-200">
-                        {entry.description}
-                      </p>
+                      <p className="text-xs text-[#F4F5F7]">{entry.description}</p>
                     </div>
 
                     <div
-                      className={`shrink-0 text-base font-bold tabular-nums ${
+                      className={`tabular-nums shrink-0 text-sm font-semibold ${
                         isPositive
-                          ? 'text-emerald-600 dark:text-emerald-400'
+                          ? 'text-emerald-400'
                           : entry.amount < 0
-                          ? 'text-rose-600 dark:text-rose-400'
-                          : 'text-slate-500'
+                          ? 'text-rose-400'
+                          : 'text-[#8A8F98]'
                       }`}
                     >
                       {isPositive ? `+${entry.amount}` : entry.amount} cr
@@ -223,34 +214,34 @@ export const WalletView: React.FC<WalletViewProps> = ({ state, activeMember }) =
         </section>
 
         {/* Top Mentors Leaderboard */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 h-fit">
-          <div className="flex items-center gap-2 mb-4">
-            <Award className="h-5 w-5 text-amber-500" />
-            <h3 className="text-base font-bold text-slate-900 dark:text-white">
+        <section className="h-fit rounded-xl border border-white/[0.08] bg-[#121417] p-5">
+          <div className="mb-4 flex items-center gap-2">
+            <Award className="h-4 w-4 text-amber-400" />
+            <h3 className="text-sm font-semibold tracking-tight text-[#F4F5F7]">
               Top Mentors
             </h3>
           </div>
-          <div className="space-y-3">
+          <div className="space-y-2">
             {mentorLeaderboard.map((row, idx) => (
               <div
                 key={row.member.id}
-                className="flex items-center justify-between rounded-xl border border-slate-100 bg-slate-50/70 px-3.5 py-2.5 dark:border-slate-800 dark:bg-slate-800/50"
+                className="flex items-center justify-between rounded-lg border border-white/[0.06] bg-[#0B0C0E] px-3 py-2.5"
               >
-                <div className="flex items-center gap-3">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-indigo-100 text-xs font-bold text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
+                <div className="flex items-center gap-2.5">
+                  <span className="tabular-nums flex h-5 w-5 items-center justify-center rounded border border-[#5E6AD2]/30 bg-[#5E6AD2]/15 text-[11px] font-semibold text-[#9AA4F8]">
                     {idx + 1}
                   </span>
                   <div>
-                    <div className="text-sm font-semibold text-slate-900 dark:text-white">
+                    <div className="text-xs font-medium text-[#F4F5F7]">
                       {row.member.name}
                     </div>
-                    <div className="text-xs text-slate-500 dark:text-slate-400">
+                    <div className="tabular-nums text-[11px] text-[#5E626A]">
                       {row.completedCount} completed session
                       {row.completedCount === 1 ? '' : 's'}
                     </div>
                   </div>
                 </div>
-                <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400">
+                <span className="tabular-nums text-xs font-semibold text-emerald-400">
                   +{row.earnedCredits} cr
                 </span>
               </div>

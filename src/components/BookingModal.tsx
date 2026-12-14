@@ -53,79 +53,79 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="booking-modal-title"
     >
-      <div className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-900">
+      <div className="w-full max-w-lg rounded-xl border border-white/[0.12] bg-[#121417]">
         {/* Header */}
-        <div className="flex items-start justify-between border-b border-slate-200 p-5 dark:border-slate-800">
+        <div className="flex items-start justify-between border-b border-white/[0.08] p-5">
           <div>
             <span
-              className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium ${getCategoryColor(offer.category)}`}
+              className={`inline-flex items-center rounded-md border px-2 py-0.5 text-[11px] font-medium ${getCategoryColor(offer.category)}`}
             >
               {offer.category}
             </span>
             <h2
               id="booking-modal-title"
-              className="mt-2 text-lg font-bold text-slate-900 dark:text-white"
+              className="mt-2 text-base font-semibold tracking-tight text-[#F4F5F7]"
             >
               {offer.title}
             </h2>
-            <p className="mt-0.5 flex items-center gap-1.5 text-sm text-slate-600 dark:text-slate-400">
-              <User className="h-3.5 w-3.5" />
-              Mentor: <span className="font-medium text-slate-800 dark:text-slate-200">{offer.mentorName}</span>
+            <p className="mt-0.5 flex items-center gap-1.5 text-xs text-[#8A8F98]">
+              <User className="h-3.5 w-3.5 text-[#5E626A]" />
+              Mentor: <span className="font-medium text-[#F4F5F7]">{offer.mentorName}</span>
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close booking modal"
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+            className="rounded-lg p-1.5 text-[#8A8F98] hover:bg-[#181B20] hover:text-[#F4F5F7]"
           >
-            <X className="h-5 w-5" />
+            <X className="h-4 w-4" />
           </button>
         </div>
 
         {/* Body */}
-        <div className="p-5 space-y-4">
-          <div className="grid grid-cols-3 gap-2 rounded-xl bg-slate-50 p-3 text-center dark:bg-slate-800/70">
+        <div className="space-y-4 p-5">
+          <div className="grid grid-cols-3 gap-2 rounded-lg border border-white/[0.08] bg-[#0B0C0E] p-3 text-center">
             <div>
-              <div className="text-[11px] font-medium uppercase text-slate-500 dark:text-slate-400">
+              <div className="text-[10px] font-medium uppercase tracking-wider text-[#5E626A]">
                 Cost
               </div>
-              <div className="mt-0.5 flex items-center justify-center gap-1 text-sm font-bold text-indigo-600 dark:text-indigo-400">
+              <div className="tabular-nums mt-0.5 flex items-center justify-center gap-1 text-xs font-semibold text-[#9AA4F8]">
                 <Coins className="h-3.5 w-3.5" />
                 {offer.creditCost} cr
               </div>
             </div>
             <div>
-              <div className="text-[11px] font-medium uppercase text-slate-500 dark:text-slate-400">
+              <div className="text-[10px] font-medium uppercase tracking-wider text-[#5E626A]">
                 Your Balance
               </div>
-              <div className="mt-0.5 text-sm font-bold text-slate-900 dark:text-white">
+              <div className="tabular-nums mt-0.5 text-xs font-semibold text-[#F4F5F7]">
                 {activeMember.balance} cr
               </div>
             </div>
             <div>
-              <div className="text-[11px] font-medium uppercase text-slate-500 dark:text-slate-400">
+              <div className="text-[10px] font-medium uppercase tracking-wider text-[#5E626A]">
                 Active Slots
               </div>
-              <div className="mt-0.5 text-sm font-bold text-slate-900 dark:text-white">
+              <div className="tabular-nums mt-0.5 text-xs font-semibold text-[#F4F5F7]">
                 {activeBookingsCount} / {MAX_ACTIVE_BOOKINGS}
               </div>
             </div>
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-200 mb-2 flex items-center gap-1.5">
-              <Calendar className="h-4 w-4 text-indigo-500" />
+            <h3 className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-[#F4F5F7]">
+              <Calendar className="h-3.5 w-3.5 text-[#5E6AD2]" />
               Select a Time Slot ({offer.durationMinutes} min)
             </h3>
 
             {sortedSlots.length === 0 ? (
-              <p className="rounded-xl border border-dashed border-slate-300 p-4 text-center text-sm text-slate-500 dark:border-slate-700 dark:text-slate-400">
+              <p className="rounded-lg border border-dashed border-white/[0.12] p-4 text-center text-xs text-[#8A8F98]">
                 No time slots are configured for this offer.
               </p>
             ) : (
@@ -141,32 +141,32 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                         setSelectedSlotId(slot.id);
                         setInlineError(null);
                       }}
-                      className={`w-full flex items-center justify-between rounded-xl border px-3.5 py-2.5 text-left text-sm transition-all ${
+                      className={`flex w-full items-center justify-between rounded-lg border px-3.5 py-2.5 text-left text-xs transition-colors ${
                         isSelected
-                          ? 'border-indigo-600 bg-indigo-50/70 ring-1 ring-indigo-600 dark:border-indigo-400 dark:bg-indigo-950/50'
-                          : 'border-slate-200 hover:border-slate-300 dark:border-slate-700 dark:hover:border-slate-600'
+                          ? 'border-[#5E6AD2] bg-[#5E6AD2]/15'
+                          : 'border-white/[0.08] bg-[#0B0C0E] hover:border-white/[0.16]'
                       }`}
                     >
                       <div>
-                        <div className="font-medium text-slate-900 dark:text-slate-100">
+                        <div className="tabular-nums font-medium text-[#F4F5F7]">
                           {formatTimeRange(slot.startTime, slot.endTime)}
                         </div>
-                        <div className="mt-0.5 flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400">
-                          <Clock className="h-3 w-3" />
+                        <div className="tabular-nums mt-0.5 flex items-center gap-1 text-[11px] text-[#8A8F98]">
+                          <Clock className="h-3 w-3 text-[#5E626A]" />
                           {formatRelativeToNow(slot.startTime, now)}
                         </div>
                       </div>
                       <div>
                         {slot.isBooked ? (
-                          <span className="rounded-full bg-rose-100 px-2 py-0.5 text-xs font-semibold text-rose-700 dark:bg-rose-950 dark:text-rose-300">
+                          <span className="rounded-md border border-rose-500/20 bg-rose-500/10 px-2 py-0.5 text-[11px] font-medium text-rose-400">
                             Taken
                           </span>
                         ) : isPast ? (
-                          <span className="rounded-full bg-slate-200 px-2 py-0.5 text-xs font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-400">
+                          <span className="rounded-md border border-white/[0.08] bg-white/[0.04] px-2 py-0.5 text-[11px] font-medium text-[#5E626A]">
                             Past
                           </span>
                         ) : (
-                          <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-semibold text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
+                          <span className="rounded-md border border-emerald-500/20 bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-400">
                             Available
                           </span>
                         )}
@@ -179,19 +179,19 @@ export const BookingModal: React.FC<BookingModalProps> = ({
           </div>
 
           {inlineError && (
-            <div className="flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-800 dark:border-rose-900/60 dark:bg-rose-950/60 dark:text-rose-200">
-              <AlertCircle className="h-4 w-4 mt-0.5 shrink-0 text-rose-600 dark:text-rose-400" />
+            <div className="flex items-start gap-2 rounded-lg border border-rose-500/20 bg-rose-500/10 p-3 text-xs text-rose-400">
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
               <span>{inlineError}</span>
             </div>
           )}
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-end gap-2 border-t border-slate-200 px-5 py-4 dark:border-slate-800">
+        <div className="flex items-center justify-end gap-2 border-t border-white/[0.08] px-5 py-4">
           <button
             type="button"
             onClick={onClose}
-            className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+            className="rounded-lg border border-white/[0.08] bg-[#0B0C0E] px-4 py-2 text-xs font-medium text-[#8A8F98] hover:border-white/[0.16] hover:text-[#F4F5F7]"
           >
             Cancel
           </button>
@@ -199,7 +199,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
             type="button"
             onClick={handleBook}
             disabled={sortedSlots.length === 0 || submitting}
-            className="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            className="tabular-nums rounded-lg bg-[#5E6AD2] px-4 py-2 text-xs font-semibold text-white hover:bg-[#6E7AE2] disabled:cursor-not-allowed disabled:opacity-50 transition-colors"
           >
             {submitting ? 'Booking...' : `Confirm Booking (${offer.creditCost} cr)`}
           </button>

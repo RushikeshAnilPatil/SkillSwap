@@ -12,7 +12,11 @@ import {
 } from 'lucide-react';
 import { BookingSession, Member, SessionStatus } from '../types/skillswap';
 import { TWO_HOURS_MS } from '../engine/skillswapEngine';
-import { formatRelativeToNow, formatTimeRange, getCategoryColor } from '../utils/format';
+import {
+  formatRelativeToNow,
+  formatTimeRange,
+  getCategoryColor,
+} from '../utils/format';
 
 interface MySessionsViewProps {
   sessions: BookingSession[];
@@ -22,12 +26,9 @@ interface MySessionsViewProps {
 }
 
 const STATUS_BADGE: Record<SessionStatus, string> = {
-  Booked:
-    'bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800',
-  Completed:
-    'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800',
-  Cancelled:
-    'bg-slate-100 text-slate-600 border-slate-200 dark:bg-slate-800 dark:text-slate-400 dark:border-slate-700',
+  Booked: 'bg-amber-500/10 text-amber-400 border-amber-500/20',
+  Completed: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
+  Cancelled: 'bg-rose-500/10 text-rose-400 border-rose-500/20',
 };
 
 export const MySessionsView: React.FC<MySessionsViewProps> = ({
@@ -73,27 +74,27 @@ export const MySessionsView: React.FC<MySessionsViewProps> = ({
   return (
     <div className="space-y-6">
       {/* Header & Controls */}
-      <section className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between dark:border-slate-800 dark:bg-slate-900">
+      <section className="flex flex-col gap-3 rounded-xl border border-white/[0.08] bg-[#121417] p-5 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+          <h2 className="text-lg font-semibold tracking-tight text-[#F4F5F7]">
             My Sessions
           </h2>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
+          <p className="mt-0.5 text-xs text-[#8A8F98]">
             Track bookings, cancel with the 2-hour refund rule, and rate completed sessions.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex rounded-xl border border-slate-200 bg-slate-50 p-1 dark:border-slate-700 dark:bg-slate-800">
+          <div className="flex rounded-lg border border-white/[0.08] bg-[#0B0C0E] p-0.5">
             {(['All', 'Booked', 'Completed', 'Cancelled'] as const).map((status) => (
               <button
                 key={status}
                 type="button"
                 onClick={() => setStatusFilter(status)}
-                className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors ${
+                className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
                   statusFilter === status
-                    ? 'bg-white text-indigo-600 shadow-sm dark:bg-slate-900 dark:text-indigo-400'
-                    : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
+                    ? 'border border-white/[0.1] bg-white/[0.08] text-white'
+                    : 'text-[#8A8F98] hover:text-[#F4F5F7]'
                 }`}
               >
                 {status}
@@ -101,14 +102,14 @@ export const MySessionsView: React.FC<MySessionsViewProps> = ({
             ))}
           </div>
 
-          <div className="flex rounded-xl border border-slate-200 bg-slate-50 p-1 dark:border-slate-700 dark:bg-slate-800">
+          <div className="flex rounded-lg border border-white/[0.08] bg-[#0B0C0E] p-0.5">
             <button
               type="button"
               onClick={() => setViewMode('list')}
-              className={`flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-semibold ${
+              className={`flex items-center gap-1 rounded-md px-2.5 py-1 text-xs font-medium ${
                 viewMode === 'list'
-                  ? 'bg-white text-indigo-600 shadow-sm dark:bg-slate-900 dark:text-indigo-400'
-                  : 'text-slate-600 dark:text-slate-400'
+                  ? 'border border-white/[0.1] bg-white/[0.08] text-white'
+                  : 'text-[#8A8F98] hover:text-[#F4F5F7]'
               }`}
             >
               <List className="h-3.5 w-3.5" />
@@ -117,10 +118,10 @@ export const MySessionsView: React.FC<MySessionsViewProps> = ({
             <button
               type="button"
               onClick={() => setViewMode('calendar')}
-              className={`flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-semibold ${
+              className={`flex items-center gap-1 rounded-md px-2.5 py-1 text-xs font-medium ${
                 viewMode === 'calendar'
-                  ? 'bg-white text-indigo-600 shadow-sm dark:bg-slate-900 dark:text-indigo-400'
-                  : 'text-slate-600 dark:text-slate-400'
+                  ? 'border border-white/[0.1] bg-white/[0.08] text-white'
+                  : 'text-[#8A8F98] hover:text-[#F4F5F7]'
               }`}
             >
               <CalendarDays className="h-3.5 w-3.5" />
@@ -131,42 +132,42 @@ export const MySessionsView: React.FC<MySessionsViewProps> = ({
       </section>
 
       {viewMode === 'calendar' ? (
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-          <h3 className="text-base font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
-            <Calendar className="h-4 w-4 text-indigo-500" />
+        <section className="rounded-xl border border-white/[0.08] bg-[#121417] p-5">
+          <h3 className="mb-4 flex items-center gap-2 text-sm font-semibold tracking-tight text-[#F4F5F7]">
+            <Calendar className="h-4 w-4 text-[#5E6AD2]" />
             Upcoming Booked Schedule
           </h3>
           {upcomingGrouped.length === 0 ? (
-            <p className="py-8 text-center text-sm text-slate-500 dark:text-slate-400">
-              No upcoming booked sessions. Visit the Marketplace to book one!
+            <p className="py-8 text-center text-xs text-[#8A8F98]">
+              No upcoming booked sessions. Visit the Marketplace to book one.
             </p>
           ) : (
             <div className="space-y-5">
               {upcomingGrouped.map(([day, daySessions]) => (
                 <div key={day} className="space-y-2">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  <h4 className="text-[11px] font-semibold uppercase tracking-wider text-[#5E626A]">
                     {day}
                   </h4>
                   <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
                     {daySessions.map((s) => (
                       <div
                         key={s.id}
-                        className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-slate-800/50"
+                        className="flex items-center justify-between rounded-lg border border-white/[0.08] bg-[#0B0C0E] p-3.5"
                       >
                         <div>
                           <div className="flex items-center gap-2">
-                            <span className="font-mono text-xs font-semibold text-indigo-600 dark:text-indigo-400">
+                            <span className="tabular-nums font-mono text-[11px] font-semibold text-[#9AA4F8]">
                               {s.id}
                             </span>
-                            <span className="text-sm font-semibold text-slate-900 dark:text-white">
+                            <span className="text-xs font-semibold text-[#F4F5F7]">
                               {s.offerTitle}
                             </span>
                           </div>
-                          <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                          <p className="tabular-nums mt-0.5 text-[11px] text-[#8A8F98]">
                             {formatTimeRange(s.startTime, s.endTime)} · with {s.mentorName}
                           </p>
                         </div>
-                        <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400">
+                        <span className="tabular-nums text-xs font-semibold text-[#9AA4F8]">
                           {s.creditCost} cr
                         </span>
                       </div>
@@ -178,18 +179,16 @@ export const MySessionsView: React.FC<MySessionsViewProps> = ({
           )}
         </section>
       ) : filteredSessions.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center dark:border-slate-700 dark:bg-slate-900">
-          <p className="text-base font-semibold text-slate-800 dark:text-slate-200">
-            No sessions found
-          </p>
-          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+        <div className="rounded-xl border border-dashed border-white/[0.12] bg-[#121417] p-12 text-center">
+          <p className="text-sm font-semibold text-[#F4F5F7]">No sessions found</p>
+          <p className="mt-1 text-xs text-[#8A8F98]">
             {statusFilter === 'All'
               ? 'You have not booked any sessions yet. Head to the Marketplace to get started.'
               : `No ${statusFilter.toLowerCase()} sessions for ${activeMember.name}.`}
           </p>
         </div>
       ) : (
-        <div className="space-y-3">
+        <div className="divide-y divide-white/[0.06] rounded-xl border border-white/[0.08] bg-[#121417]">
           {filteredSessions.map((session) => {
             const msUntilStart = session.startTime - now;
             const isFullRefund = msUntilStart >= TWO_HOURS_MS;
@@ -201,40 +200,40 @@ export const MySessionsView: React.FC<MySessionsViewProps> = ({
             return (
               <article
                 key={session.id}
-                className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:flex-row lg:items-center dark:border-slate-800 dark:bg-slate-900"
+                className="flex flex-col justify-between gap-4 p-5 transition-colors hover:bg-[#181B20] lg:flex-row lg:items-center"
               >
                 <div className="space-y-1.5">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded-md bg-slate-100 px-2 py-0.5 font-mono text-xs font-bold text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                    <span className="tabular-nums rounded border border-white/[0.08] bg-[#0B0C0E] px-2 py-0.5 font-mono text-[11px] font-semibold text-[#F4F5F7]">
                       {session.id}
                     </span>
                     <span
-                      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold ${STATUS_BADGE[session.status]}`}
+                      className={`inline-flex items-center rounded-md border px-2 py-0.5 text-[11px] font-medium ${STATUS_BADGE[session.status]}`}
                     >
                       {session.status}
                     </span>
                     <span
-                      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium ${getCategoryColor(session.offerCategory)}`}
+                      className={`inline-flex items-center rounded-md border px-2 py-0.5 text-[11px] font-medium ${getCategoryColor(session.offerCategory)}`}
                     >
                       {session.offerCategory}
                     </span>
                   </div>
 
-                  <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                  <h3 className="text-sm font-semibold tracking-tight text-[#F4F5F7]">
                     {session.offerTitle}
                   </h3>
 
-                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-600 dark:text-slate-400">
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#8A8F98]">
                     <span className="flex items-center gap-1">
-                      <User className="h-3.5 w-3.5" />
-                      Mentor: <strong className="text-slate-800 dark:text-slate-200">{session.mentorName}</strong>
+                      <User className="h-3.5 w-3.5 text-[#5E626A]" />
+                      Mentor: <strong className="font-medium text-[#F4F5F7]">{session.mentorName}</strong>
                     </span>
-                    <span className="flex items-center gap-1">
-                      <Clock className="h-3.5 w-3.5" />
+                    <span className="tabular-nums flex items-center gap-1">
+                      <Clock className="h-3.5 w-3.5 text-[#5E626A]" />
                       {formatTimeRange(session.startTime, session.endTime)} (
                       {formatRelativeToNow(session.startTime, now)})
                     </span>
-                    <span className="flex items-center gap-1 font-semibold text-indigo-600 dark:text-indigo-400">
+                    <span className="tabular-nums flex items-center gap-1 font-semibold text-[#9AA4F8]">
                       <Coins className="h-3.5 w-3.5" />
                       {session.creditCost} cr
                     </span>
@@ -244,16 +243,16 @@ export const MySessionsView: React.FC<MySessionsViewProps> = ({
                 {/* Actions */}
                 <div className="flex flex-wrap items-center gap-3">
                   {session.status === 'Booked' && (
-                    <div className="flex flex-col items-start sm:items-end gap-1">
+                    <div className="flex flex-col items-start gap-1 sm:items-end">
                       <button
                         type="button"
                         onClick={() => onCancelSession(session.id)}
-                        className="flex items-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-100 transition-colors dark:border-rose-900 dark:bg-rose-950/60 dark:text-rose-300 dark:hover:bg-rose-950"
+                        className="flex items-center gap-1.5 rounded-lg border border-rose-500/20 bg-rose-500/10 px-3 py-1.5 text-xs font-medium text-rose-400 hover:bg-rose-500/20 transition-colors"
                       >
-                        <XCircle className="h-4 w-4" />
+                        <XCircle className="h-3.5 w-3.5" />
                         Cancel Session
                       </button>
-                      <span className="text-[11px] text-slate-500 dark:text-slate-400">
+                      <span className="tabular-nums text-[11px] text-[#5E626A]">
                         {isFullRefund
                           ? `Full refund (${refundPreview} cr) · ≥2h notice`
                           : `50% refund (${refundPreview} cr) · <2h notice`}
@@ -262,7 +261,7 @@ export const MySessionsView: React.FC<MySessionsViewProps> = ({
                   )}
 
                   {session.status === 'Completed' && !session.rated && (
-                    <div className="flex items-center gap-2 rounded-xl border border-amber-200 bg-amber-50/70 px-3 py-2 dark:border-amber-900/60 dark:bg-amber-950/30">
+                    <div className="flex items-center gap-2 rounded-lg border border-amber-500/20 bg-amber-500/10 px-3 py-1.5">
                       <div className="flex items-center gap-0.5">
                         {[1, 2, 3, 4, 5].map((star) => (
                           <button
@@ -278,10 +277,10 @@ export const MySessionsView: React.FC<MySessionsViewProps> = ({
                             className="p-0.5"
                           >
                             <Star
-                              className={`h-4 w-4 ${
+                              className={`h-3.5 w-3.5 ${
                                 star <= selectedStars
                                   ? 'fill-amber-400 text-amber-400'
-                                  : 'text-slate-300 dark:text-slate-600'
+                                  : 'text-[#5E626A]'
                               }`}
                             />
                           </button>
@@ -290,7 +289,7 @@ export const MySessionsView: React.FC<MySessionsViewProps> = ({
                       <button
                         type="button"
                         onClick={() => onRateSession(session.id, selectedStars)}
-                        className="rounded-lg bg-amber-500 px-2.5 py-1 text-xs font-semibold text-white hover:bg-amber-600"
+                        className="rounded-md bg-amber-500 px-2.5 py-1 text-[11px] font-semibold text-black hover:bg-amber-400"
                       >
                         Submit Rating
                       </button>
@@ -298,8 +297,8 @@ export const MySessionsView: React.FC<MySessionsViewProps> = ({
                   )}
 
                   {session.status === 'Completed' && session.rated && (
-                    <span className="inline-flex items-center gap-1 rounded-xl bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
-                      <CheckCircle2 className="h-4 w-4" />
+                    <span className="inline-flex items-center gap-1 rounded-md border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-400">
+                      <CheckCircle2 className="h-3.5 w-3.5" />
                       Rated
                     </span>
                   )}

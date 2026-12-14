@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import {
   BookingSession,
+  DEFAULT_SKILL_CATEGORIES,
   Member,
   SkillCategory,
   SkillLevel,
@@ -29,15 +30,7 @@ interface MentorDeskViewProps {
   onCompleteSession: (sessionId: string) => void;
 }
 
-const CATEGORIES: SkillCategory[] = [
-  'Programming',
-  'Music',
-  'Design',
-  'Academics',
-  'Languages',
-  'Productivity',
-];
-
+const CUSTOM_CATEGORY_VALUE = '__custom__';
 const LEVELS: SkillLevel[] = ['Beginner', 'Intermediate', 'Advanced'];
 
 export const MentorDeskView: React.FC<MentorDeskViewProps> = ({
@@ -50,6 +43,7 @@ export const MentorDeskView: React.FC<MentorDeskViewProps> = ({
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [category, setCategory] = useState<SkillCategory>('Programming');
+  const [customCategory, setCustomCategory] = useState('');
   const [level, setLevel] = useState<SkillLevel>('Beginner');
   const [durationMinutes, setDurationMinutes] = useState<30 | 60>(60);
   const [creditCost, setCreditCost] = useState<number>(3);
@@ -59,6 +53,14 @@ export const MentorDeskView: React.FC<MentorDeskViewProps> = ({
   const [submitting, setSubmitting] = useState(false);
 
   const now = Date.now();
+
+  const availableCategories = useMemo(() => {
+    const set = new Set<string>(DEFAULT_SKILL_CATEGORIES);
+    for (const o of offers) {
+      if (o.category) set.add(o.category);
+    }
+    return Array.from(set);
+  }, [offers]);
 
   const myOffers = useMemo(
     () => offers.filter((o) => o.mentorId === activeMember.id),
@@ -105,12 +107,18 @@ export const MentorDeskView: React.FC<MentorDeskViewProps> = ({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const resolvedCategory =
+      category === CUSTOM_CATEGORY_VALUE ? customCategory.trim() : category;
+    if (!resolvedCategory) {
+      setFormError('Please enter a custom category name.');
+      return;
+    }
     setSubmitting(true);
     try {
       const res = await onCreateOffer({
         title,
         description,
-        category,
+        category: resolvedCategory,
         level,
         durationMinutes,
         creditCost,
@@ -122,6 +130,10 @@ export const MentorDeskView: React.FC<MentorDeskViewProps> = ({
       }
       setTitle('');
       setDescription('');
+      setCustomCategory('');
+      if (category === CUSTOM_CATEGORY_VALUE) {
+        setCategory(resolvedCategory);
+      }
       setSlotStartTimes([]);
       setFormError(null);
     } finally {
@@ -192,11 +204,12 @@ export const MentorDeskView: React.FC<MentorDeskViewProps> = ({
                 onChange={(e) => setCategory(e.target.value as SkillCategory)}
                 className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
               >
-                {CATEGORIES.map((c) => (
+                {availableCategories.map((c) => (
                   <option key={c} value={c}>
                     {c}
                   </option>
                 ))}
+                <option value={CUSTOM_CATEGORY_VALUE}>+ Add Custom Category...</option>
               </select>
             </div>
 
@@ -221,6 +234,25 @@ export const MentorDeskView: React.FC<MentorDeskViewProps> = ({
               </select>
             </div>
           </div>
+
+          {category === CUSTOM_CATEGORY_VALUE && (
+            <div>
+              <label
+                htmlFor="offer-custom-category"
+                className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1"
+              >
+                Custom Category Name
+              </label>
+              <input
+                id="offer-custom-category"
+                type="text"
+                value={customCategory}
+                onChange={(e) => setCustomCategory(e.target.value)}
+                placeholder="e.g., Self Defence, Fitness, Cooking, Photography"
+                className="w-full rounded-xl border border-indigo-300 bg-indigo-50/40 px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none dark:border-indigo-700 dark:bg-indigo-950/30 dark:text-slate-100"
+              />
+            </div>
+          )}
 
           <div className="grid grid-cols-2 gap-3">
             <div>

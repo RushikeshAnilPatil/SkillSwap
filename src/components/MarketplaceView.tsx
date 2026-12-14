@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import {
   BookingSession,
+  DEFAULT_SKILL_CATEGORIES,
   Member,
   SkillCategory,
   SkillLevel,
@@ -17,7 +18,7 @@ import {
   TimeSlot,
 } from '../types/skillswap';
 import { getAverageRating, getOpenSlotsForOffer } from '../engine/skillswapEngine';
-import { CATEGORY_COLORS, LEVEL_COLORS } from '../utils/format';
+import { getCategoryColor, LEVEL_COLORS } from '../utils/format';
 
 interface MarketplaceViewProps {
   offers: SkillOffer[];
@@ -27,16 +28,6 @@ interface MarketplaceViewProps {
   onSelectOfferToBook: (offer: SkillOffer) => void;
   onSelfBookingAttempt: () => void;
 }
-
-const CATEGORIES: ('All' | SkillCategory)[] = [
-  'All',
-  'Programming',
-  'Music',
-  'Design',
-  'Academics',
-  'Languages',
-  'Productivity',
-];
 
 const LEVELS: ('All' | SkillLevel)[] = ['All', 'Beginner', 'Intermediate', 'Advanced'];
 
@@ -56,6 +47,14 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
   const [sortBy, setSortBy] = useState<SortOption>('default');
 
   const now = Date.now();
+
+  const categories = useMemo(() => {
+    const set = new Set<string>(DEFAULT_SKILL_CATEGORIES);
+    for (const o of offers) {
+      if (o.category) set.add(o.category);
+    }
+    return ['All', ...Array.from(set)];
+  }, [offers]);
 
   // Recommendations based on categories the active member has booked before
   const recommendedOffers = useMemo(() => {
@@ -163,7 +162,7 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
               }
               className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-sm text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
             >
-              {CATEGORIES.map((cat) => (
+              {categories.map((cat) => (
                 <option key={cat} value={cat}>
                   {cat === 'All' ? 'All Categories' : cat}
                 </option>
@@ -290,7 +289,7 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span
-                      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium ${CATEGORY_COLORS[offer.category]}`}
+                      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium ${getCategoryColor(offer.category)}`}
                     >
                       {offer.category}
                     </span>

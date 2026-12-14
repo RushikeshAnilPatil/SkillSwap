@@ -12,7 +12,7 @@ import {
 } from 'lucide-react';
 import { BookingSession, Member, SessionStatus } from '../types/skillswap';
 import { TWO_HOURS_MS } from '../engine/skillswapEngine';
-import { CATEGORY_COLORS, formatRelativeToNow, formatTimeRange } from '../utils/format';
+import { formatRelativeToNow, formatTimeRange, getCategoryColor } from '../utils/format';
 
 interface MySessionsViewProps {
   sessions: BookingSession[];
@@ -214,7 +214,7 @@ export const MySessionsView: React.FC<MySessionsViewProps> = ({
                       {session.status}
                     </span>
                     <span
-                      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium ${CATEGORY_COLORS[session.offerCategory]}`}
+                      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium ${getCategoryColor(session.offerCategory)}`}
                     >
                       {session.offerCategory}
                     </span>

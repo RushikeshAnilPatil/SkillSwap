@@ -1,14 +1,7 @@
 from typing import List, Literal, Optional
 from pydantic import BaseModel, Field
 
-SkillCategory = Literal[
-    "Programming",
-    "Music",
-    "Design",
-    "Academics",
-    "Languages",
-    "Productivity",
-]
+SkillCategory = str
 SkillLevel = Literal["Beginner", "Intermediate", "Advanced"]
 SessionStatus = Literal["Booked", "Completed", "Cancelled"]
 LedgerEntryType = Literal["Initial", "Booking", "Refund", "Earning"]

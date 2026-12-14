@@ -1,10 +1,15 @@
+export const DEFAULT_SKILL_CATEGORIES = [
+  'Programming',
+  'Music',
+  'Design',
+  'Academics',
+  'Languages',
+  'Productivity',
+] as const;
+
 export type SkillCategory =
-  | 'Programming'
-  | 'Music'
-  | 'Design'
-  | 'Academics'
-  | 'Languages'
-  | 'Productivity';
+  | (typeof DEFAULT_SKILL_CATEGORIES)[number]
+  | (string & {});
 
 export type SkillLevel = 'Beginner' | 'Intermediate' | 'Advanced';
 

@@ -338,11 +338,14 @@ def create_offer(
 
     title = req.title.strip()
     description = req.description.strip()
+    category = req.category.strip()
 
     if len(title) < 3:
         raise EngineError("Offer title must be at least 3 characters long.")
     if len(description) < 10:
         raise EngineError("Offer description must be at least 10 characters long.")
+    if len(category) < 2 or len(category) > 32:
+        raise EngineError("Category must be between 2 and 32 characters.")
     if req.durationMinutes not in (30, 60):
         raise EngineError("Duration must be 30 or 60 minutes.")
     if not isinstance(req.creditCost, int) or req.creditCost < 1 or req.creditCost > 5:
@@ -361,7 +364,7 @@ def create_offer(
         mentorName=mentor.name,
         title=title,
         description=description,
-        category=req.category,
+        category=category,
         level=req.level,
         durationMinutes=req.durationMinutes,
         creditCost=req.creditCost,

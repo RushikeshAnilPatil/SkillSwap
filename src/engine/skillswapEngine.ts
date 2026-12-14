@@ -410,6 +410,7 @@ export function createOffer(
 
   const title = input.title.trim();
   const description = input.description.trim();
+  const category = input.category.trim();
 
   if (title.length < 3) {
     return { ok: false, error: 'Offer title must be at least 3 characters long.' };
@@ -417,6 +418,10 @@ export function createOffer(
 
   if (description.length < 10) {
     return { ok: false, error: 'Offer description must be at least 10 characters long.' };
+  }
+
+  if (category.length < 2 || category.length > 32) {
+    return { ok: false, error: 'Category must be between 2 and 32 characters.' };
   }
 
   if (input.durationMinutes !== 30 && input.durationMinutes !== 60) {
@@ -444,7 +449,7 @@ export function createOffer(
     mentorName: mentor.name,
     title,
     description,
-    category: input.category,
+    category,
     level: input.level,
     durationMinutes: input.durationMinutes,
     creditCost: input.creditCost,

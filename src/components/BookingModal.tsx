@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { AlertCircle, Calendar, Clock, Coins, User, X } from 'lucide-react';
 import { Member, SkillOffer, TimeSlot } from '../types/skillswap';
 import { MAX_ACTIVE_BOOKINGS } from '../engine/skillswapEngine';
-import { CATEGORY_COLORS, formatRelativeToNow, formatTimeRange } from '../utils/format';
+import { formatRelativeToNow, formatTimeRange, getCategoryColor } from '../utils/format';
 
 interface BookingModalProps {
   offer: SkillOffer;
@@ -63,7 +63,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
         <div className="flex items-start justify-between border-b border-slate-200 p-5 dark:border-slate-800">
           <div>
             <span
-              className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium ${CATEGORY_COLORS[offer.category]}`}
+              className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium ${getCategoryColor(offer.category)}`}
             >
               {offer.category}
             </span>

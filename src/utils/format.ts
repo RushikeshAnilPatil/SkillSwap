@@ -46,7 +46,7 @@ export function formatRelativeToNow(ts: number, now: number = Date.now()): strin
   return diffMs >= 0 ? `in ${days}d` : `${days}d ago`;
 }
 
-export const CATEGORY_COLORS: Record<SkillCategory, string> = {
+export const CATEGORY_COLORS: Record<string, string> = {
   Programming:
     'bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800',
   Music:
@@ -60,6 +60,13 @@ export const CATEGORY_COLORS: Record<SkillCategory, string> = {
   Productivity:
     'bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-800',
 };
+
+const CUSTOM_CATEGORY_COLOR =
+  'bg-teal-50 text-teal-700 border-teal-200 dark:bg-teal-950/60 dark:text-teal-300 dark:border-teal-800';
+
+export function getCategoryColor(category: SkillCategory): string {
+  return CATEGORY_COLORS[category] ?? CUSTOM_CATEGORY_COLOR;
+}
 
 export const LEVEL_COLORS: Record<SkillLevel, string> = {
   Beginner:

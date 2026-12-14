@@ -10,7 +10,10 @@ interface BookingModalProps {
   activeMember: Member;
   activeBookingsCount: number;
   onClose: () => void;
-  onConfirmBooking: (offerId: string, slotId: string) => { ok: boolean; error?: string };
+  onConfirmBooking: (
+    offerId: string,
+    slotId: string
+  ) => Promise<{ ok: boolean; error?: string }> | { ok: boolean; error?: string };
 }
 
 export const BookingModal: React.FC<BookingModalProps> = ({
@@ -28,17 +31,23 @@ export const BookingModal: React.FC<BookingModalProps> = ({
     firstOpen?.id ?? sortedSlots[0]?.id ?? ''
   );
   const [inlineError, setInlineError] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
 
-  const handleBook = () => {
+  const handleBook = async () => {
     if (!selectedSlotId) {
       setInlineError('Please select a time slot.');
       return;
     }
-    const res = onConfirmBooking(offer.id, selectedSlotId);
-    if (!res.ok) {
-      setInlineError(res.error ?? 'Booking failed.');
-    } else {
-      onClose();
+    setSubmitting(true);
+    try {
+      const res = await onConfirmBooking(offer.id, selectedSlotId);
+      if (!res.ok) {
+        setInlineError(res.error ?? 'Booking failed.');
+      } else {
+        onClose();
+      }
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -189,10 +198,10 @@ export const BookingModal: React.FC<BookingModalProps> = ({
           <button
             type="button"
             onClick={handleBook}
-            disabled={sortedSlots.length === 0}
+            disabled={sortedSlots.length === 0 || submitting}
             className="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
           >
-            Confirm Booking ({offer.creditCost} cr)
+            {submitting ? 'Booking...' : `Confirm Booking (${offer.creditCost} cr)`}
           </button>
         </div>
       </div>

@@ -10,6 +10,16 @@ import {
   rateSession,
 } from './engine/skillswapEngine';
 import {
+  apiBookSession,
+  apiCancelSession,
+  apiCompleteSession,
+  apiCreateOffer,
+  apiRateSession,
+  apiResetDemo,
+  ApiRequestError,
+  fetchState,
+} from './api/client';
+import {
   loadAppState,
   resetAppState,
   saveAppState,
@@ -42,6 +52,22 @@ export function App() {
       return false;
     }
   });
+
+  useEffect(() => {
+    let cancelled = false;
+    fetchState()
+      .then((remoteState) => {
+        if (cancelled) return;
+        setState(remoteState);
+        saveAppState(remoteState);
+      })
+      .catch(() => {
+        // Fallback to localStorage state when backend is unavailable
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -89,18 +115,30 @@ export function App() {
     saveAppState(nextState);
   };
 
-  const handleConfirmBooking = (
+  const handleConfirmBooking = async (
     offerId: string,
     slotId: string
-  ): { ok: boolean; error?: string } => {
-    const res = bookSession(state, activeMember.id, offerId, slotId);
-    if (!res.ok) {
-      setToast({ type: 'error', message: res.error });
-      return { ok: false, error: res.error };
+  ): Promise<{ ok: boolean; error?: string }> => {
+    try {
+      const res = await apiBookSession(activeMember.id, offerId, slotId);
+      commitState(res.state);
+      setToast({ type: 'success', message: res.message });
+      return { ok: true };
+    } catch (err) {
+      if (err instanceof ApiRequestError) {
+        setToast({ type: 'error', message: err.message });
+        return { ok: false, error: err.message };
+      }
+      // Fallback to local engine if backend unreachable
+      const res = bookSession(state, activeMember.id, offerId, slotId);
+      if (!res.ok) {
+        setToast({ type: 'error', message: res.error });
+        return { ok: false, error: res.error };
+      }
+      commitState(res.state);
+      setToast({ type: 'success', message: res.message });
+      return { ok: true };
     }
-    commitState(res.state);
-    setToast({ type: 'success', message: res.message });
-    return { ok: true };
   };
 
   const handleSelfBookingAttempt = () => {
@@ -110,58 +148,107 @@ export function App() {
     });
   };
 
-  const handleCancelSession = (sessionId: string) => {
-    const res = cancelSession(state, sessionId, activeMember.id);
-    if (!res.ok) {
-      setToast({ type: 'error', message: res.error });
-      return;
+  const handleCancelSession = async (sessionId: string) => {
+    try {
+      const res = await apiCancelSession(activeMember.id, sessionId);
+      commitState(res.state);
+      setToast({ type: 'success', message: res.message });
+    } catch (err) {
+      if (err instanceof ApiRequestError) {
+        setToast({ type: 'error', message: err.message });
+        return;
+      }
+      const res = cancelSession(state, sessionId, activeMember.id);
+      if (!res.ok) {
+        setToast({ type: 'error', message: res.error });
+        return;
+      }
+      commitState(res.state);
+      setToast({ type: 'success', message: res.message });
     }
-    commitState(res.state);
-    setToast({ type: 'success', message: res.message });
   };
 
-  const handleCompleteSession = (sessionId: string) => {
-    const res = completeSession(state, sessionId, activeMember.id);
-    if (!res.ok) {
-      setToast({ type: 'error', message: res.error });
-      return;
+  const handleCompleteSession = async (sessionId: string) => {
+    try {
+      const res = await apiCompleteSession(activeMember.id, sessionId);
+      commitState(res.state);
+      setToast({ type: 'success', message: res.message });
+    } catch (err) {
+      if (err instanceof ApiRequestError) {
+        setToast({ type: 'error', message: err.message });
+        return;
+      }
+      const res = completeSession(state, sessionId, activeMember.id);
+      if (!res.ok) {
+        setToast({ type: 'error', message: res.error });
+        return;
+      }
+      commitState(res.state);
+      setToast({ type: 'success', message: res.message });
     }
-    commitState(res.state);
-    setToast({ type: 'success', message: res.message });
   };
 
-  const handleRateSession = (sessionId: string, rating: number) => {
-    const res = rateSession(state, sessionId, activeMember.id, rating);
-    if (!res.ok) {
-      setToast({ type: 'error', message: res.error });
-      return;
+  const handleRateSession = async (sessionId: string, rating: number) => {
+    try {
+      const res = await apiRateSession(activeMember.id, sessionId, rating);
+      commitState(res.state);
+      setToast({ type: 'success', message: res.message });
+    } catch (err) {
+      if (err instanceof ApiRequestError) {
+        setToast({ type: 'error', message: err.message });
+        return;
+      }
+      const res = rateSession(state, sessionId, activeMember.id, rating);
+      if (!res.ok) {
+        setToast({ type: 'error', message: res.error });
+        return;
+      }
+      commitState(res.state);
+      setToast({ type: 'success', message: res.message });
     }
-    commitState(res.state);
-    setToast({ type: 'success', message: res.message });
   };
 
-  const handleCreateOffer = (
+  const handleCreateOffer = async (
     input: CreateOfferInput
-  ): { ok: boolean; error?: string } => {
-    const res = createOffer(state, activeMember.id, input);
-    if (!res.ok) {
-      setToast({ type: 'error', message: res.error });
-      return { ok: false, error: res.error };
+  ): Promise<{ ok: boolean; error?: string }> => {
+    try {
+      const res = await apiCreateOffer(activeMember.id, input);
+      commitState(res.state);
+      setToast({ type: 'success', message: res.message });
+      return { ok: true };
+    } catch (err) {
+      if (err instanceof ApiRequestError) {
+        setToast({ type: 'error', message: err.message });
+        return { ok: false, error: err.message };
+      }
+      const res = createOffer(state, activeMember.id, input);
+      if (!res.ok) {
+        setToast({ type: 'error', message: res.error });
+        return { ok: false, error: res.error };
+      }
+      commitState(res.state);
+      setToast({ type: 'success', message: res.message });
+      return { ok: true };
     }
-    commitState(res.state);
-    setToast({ type: 'success', message: res.message });
-    return { ok: true };
   };
 
-  const handleResetDemo = () => {
-    const fresh = resetAppState();
-    setState(fresh);
-    setActiveMemberId(fresh.members[0].id);
-    setBookingOffer(null);
-    setToast({
-      type: 'success',
-      message: 'Demo data restored to initial state (10 starting credits per member).',
-    });
+  const handleResetDemo = async () => {
+    try {
+      const res = await apiResetDemo();
+      commitState(res.state);
+      setActiveMemberId(res.state.members[0]?.id ?? 'mem-1');
+      setBookingOffer(null);
+      setToast({ type: 'success', message: res.message });
+    } catch {
+      const fresh = resetAppState();
+      setState(fresh);
+      setActiveMemberId(fresh.members[0].id);
+      setBookingOffer(null);
+      setToast({
+        type: 'success',
+        message: 'Demo data restored to initial state (10 starting credits per member).',
+      });
+    }
   };
 
   return (

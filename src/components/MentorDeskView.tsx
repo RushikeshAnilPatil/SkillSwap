@@ -23,7 +23,9 @@ interface MentorDeskViewProps {
   offers: SkillOffer[];
   sessions: BookingSession[];
   activeMember: Member;
-  onCreateOffer: (input: CreateOfferInput) => { ok: boolean; error?: string };
+  onCreateOffer: (
+    input: CreateOfferInput
+  ) => Promise<{ ok: boolean; error?: string }> | { ok: boolean; error?: string };
   onCompleteSession: (sessionId: string) => void;
 }
 
@@ -54,6 +56,7 @@ export const MentorDeskView: React.FC<MentorDeskViewProps> = ({
   const [slotStartTimes, setSlotStartTimes] = useState<number[]>([]);
   const [customDateTime, setCustomDateTime] = useState('');
   const [formError, setFormError] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
 
   const now = Date.now();
 
@@ -100,25 +103,30 @@ export const MentorDeskView: React.FC<MentorDeskViewProps> = ({
     setSlotStartTimes((prev) => prev.filter((t) => t !== ts));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const res = onCreateOffer({
-      title,
-      description,
-      category,
-      level,
-      durationMinutes,
-      creditCost,
-      slotStartTimes,
-    });
-    if (!res.ok) {
-      setFormError(res.error ?? 'Could not create offer.');
-      return;
+    setSubmitting(true);
+    try {
+      const res = await onCreateOffer({
+        title,
+        description,
+        category,
+        level,
+        durationMinutes,
+        creditCost,
+        slotStartTimes,
+      });
+      if (!res.ok) {
+        setFormError(res.error ?? 'Could not create offer.');
+        return;
+      }
+      setTitle('');
+      setDescription('');
+      setSlotStartTimes([]);
+      setFormError(null);
+    } finally {
+      setSubmitting(false);
     }
-    setTitle('');
-    setDescription('');
-    setSlotStartTimes([]);
-    setFormError(null);
   };
 
   return (
@@ -325,9 +333,10 @@ export const MentorDeskView: React.FC<MentorDeskViewProps> = ({
 
           <button
             type="submit"
-            className="w-full rounded-xl bg-indigo-600 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 transition-colors"
+            disabled={submitting}
+            className="w-full rounded-xl bg-indigo-600 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50 transition-colors"
           >
-            Publish Skill Offer
+            {submitting ? 'Publishing...' : 'Publish Skill Offer'}
           </button>
         </form>
       </section>

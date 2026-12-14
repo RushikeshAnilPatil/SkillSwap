@@ -116,10 +116,15 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
       <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>
-            <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-              Skill Marketplace
-            </h2>
-            <p className="text-sm text-slate-500 dark:text-slate-400">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+                Skill Marketplace
+              </h2>
+              <span className="inline-flex items-center rounded-full border border-indigo-200 bg-indigo-50 px-2.5 py-0.5 text-xs font-bold text-indigo-700 dark:border-indigo-800 dark:bg-indigo-950/70 dark:text-indigo-300">
+                PW IOI Roll No: 2601040038
+              </span>
+            </div>
+            <p className="mt-0.5 text-sm text-slate-500 dark:text-slate-400">
               Browse {offers.length} peer-taught sessions. Spend time credits to learn something new.
             </p>
           </div>

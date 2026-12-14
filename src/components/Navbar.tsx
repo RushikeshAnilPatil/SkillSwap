@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { Member } from '../types/skillswap';
 import { AnimatedNumber } from './AnimatedNumber';
+import { LiveClock } from './LiveClock';
 
 export type ActiveTab = 'marketplace' | 'wallet' | 'sessions' | 'mentor';
 
@@ -110,8 +111,9 @@ export const Navbar: React.FC<NavbarProps> = ({
             })}
           </nav>
 
-          {/* Right: Member Switcher + Credit Balance Pill + Reset Demo */}
+          {/* Right: Live Clock + Member Switcher + Credit Balance Pill + Reset Demo */}
           <div className="order-2 flex items-center gap-2 lg:order-3">
+            <LiveClock />
             <div className="flex items-center gap-2 rounded-lg border border-white/[0.08] bg-[#121417] px-2.5 py-1 hover:border-white/[0.16] transition-colors">
               <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gradient-to-br from-[#5E6AD2] to-purple-500 text-[10px] font-bold text-white">
                 {activeMember.avatarInitials}

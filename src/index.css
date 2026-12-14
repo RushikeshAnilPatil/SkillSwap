@@ -16,5 +16,121 @@
       radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.03) 1px, transparent 0);
     background-size: 100% 100%, 24px 24px;
     background-attachment: fixed;
+    overflow-x: hidden;
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalPopIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes auroraDrift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(30px, -20px) scale(1.08);
+  }
+}
+
+@keyframes shakeX {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-5px);
+  }
+  40% {
+    transform: translateX(5px);
+  }
+  60% {
+    transform: translateX(-3px);
+  }
+  80% {
+    transform: translateX(3px);
+  }
+}
+
+@layer utilities {
+  .animate-fade-slide-up {
+    animation: fadeSlideUp 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .animate-modal-in {
+    animation: modalPopIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .animate-toast-in {
+    animation: toastSlideIn 0.26s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .animate-aurora {
+    animation: auroraDrift 14s ease-in-out infinite;
+  }
+
+  .animate-shake {
+    animation: shakeX 0.36s ease-in-out;
+  }
+
+  .spotlight-card {
+    background-image: radial-gradient(
+      320px circle at var(--mx, -500px) var(--my, -500px),
+      rgba(94, 106, 210, 0.14),
+      transparent 70%
+    );
+  }
+
+  .btn-shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-shimmer::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.22),
+      transparent
+    );
+    transition: transform 0.55s ease;
+  }
+
+  .btn-shimmer:hover::after {
+    transform: translateX(100%);
   }
 }

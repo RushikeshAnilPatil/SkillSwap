@@ -358,7 +358,7 @@ export const MentorDeskView: React.FC<MentorDeskViewProps> = ({
           </div>
 
           {formError && (
-            <div className="flex items-start gap-2 rounded-lg border border-rose-500/20 bg-rose-500/10 p-3 text-xs text-rose-400">
+            <div className="animate-shake flex items-start gap-2 rounded-lg border border-rose-500/20 bg-rose-500/10 p-3 text-xs text-rose-400">
               <AlertCircle className="h-4 w-4 shrink-0" />
               <span>{formError}</span>
             </div>
@@ -367,7 +367,7 @@ export const MentorDeskView: React.FC<MentorDeskViewProps> = ({
           <button
             type="submit"
             disabled={submitting}
-            className="w-full rounded-lg bg-[#5E6AD2] py-2.5 text-xs font-semibold text-white hover:bg-[#6E7AE2] disabled:opacity-50 transition-colors"
+            className="btn-shimmer w-full rounded-lg bg-[#5E6AD2] py-2.5 text-xs font-semibold text-white hover:bg-[#6E7AE2] active:scale-[0.98] disabled:opacity-50 transition-all"
           >
             {submitting ? 'Publishing...' : 'Publish Skill Offer'}
           </button>

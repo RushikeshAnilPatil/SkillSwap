@@ -245,10 +245,10 @@ export function App() {
         <div className="mx-auto max-w-7xl px-4 pt-4 sm:px-6 lg:px-8">
           <div
             role="status"
-            className={`flex items-center justify-between gap-3 rounded-xl border px-4 py-2.5 text-xs font-medium ${
+            className={`animate-toast-in flex items-center justify-between gap-3 rounded-xl border px-4 py-2.5 text-xs font-medium shadow-lg ${
               toast.type === 'success'
-                ? 'border-emerald-500/20 bg-emerald-500/10 text-emerald-400'
-                : 'border-rose-500/20 bg-rose-500/10 text-rose-400'
+                ? 'border-emerald-500/25 bg-emerald-500/10 text-emerald-400'
+                : 'animate-shake border-rose-500/25 bg-rose-500/10 text-rose-400'
             }`}
           >
             <div className="flex items-center gap-2">
@@ -272,7 +272,10 @@ export function App() {
       )}
 
       {/* Main Content */}
-      <main className="mx-auto max-w-7xl px-4 py-6 pb-20 sm:px-6 lg:px-8">
+      <main
+        key={`${activeTab}-${activeMember.id}`}
+        className="animate-fade-slide-up mx-auto max-w-7xl px-4 py-6 pb-20 sm:px-6 lg:px-8"
+      >
         {activeTab === 'marketplace' && (
           <MarketplaceView
             offers={state.offers}
@@ -324,9 +327,10 @@ export function App() {
 
       {/* PW IOI Roll Number Fixed Corner Badge */}
       <div
-        className="fixed bottom-4 right-4 z-50 rounded-lg border border-white/[0.12] bg-[#121417]/90 px-3 py-1.5 font-mono text-xs text-[#8A8F98] backdrop-blur"
+        className="fixed bottom-4 right-4 z-50 flex items-center gap-2 rounded-lg border border-white/[0.14] bg-[#121417]/90 px-3 py-1.5 font-mono text-xs text-[#8A8F98] shadow-[0_8px_24px_rgba(0,0,0,0.45)] backdrop-blur-md transition-all hover:border-[#5E6AD2]/50 hover:text-[#F4F5F7]"
         aria-label="PW IOI Roll Number"
       >
+        <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#5E6AD2]" />
         PW IOI Roll No: 2601040038
       </div>
     </div>

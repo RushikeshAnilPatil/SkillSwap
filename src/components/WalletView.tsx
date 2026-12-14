@@ -13,6 +13,7 @@ import {
 import { AppState, LedgerEntryType, Member } from '../types/skillswap';
 import { getMemberLedgerSummary } from '../engine/skillswapEngine';
 import { formatDateTime } from '../utils/format';
+import { AnimatedNumber } from './AnimatedNumber';
 
 interface WalletViewProps {
   state: AppState;
@@ -103,7 +104,8 @@ export const WalletView: React.FC<WalletViewProps> = ({ state, activeMember }) =
             <Coins className="h-4 w-4 text-[#8A94F8]" />
           </div>
           <div className="tabular-nums mt-3 text-3xl font-semibold tracking-tight text-white">
-            {activeMember.balance} <span className="text-base font-normal text-[#8A8F98]">cr</span>
+            <AnimatedNumber value={activeMember.balance} />{' '}
+            <span className="text-base font-normal text-[#8A8F98]">cr</span>
           </div>
           <div className="tabular-nums mt-2 flex items-center gap-1.5 text-[11px] text-emerald-400">
             <CheckCircle2 className="h-3.5 w-3.5" />
@@ -120,7 +122,8 @@ export const WalletView: React.FC<WalletViewProps> = ({ state, activeMember }) =
             <Lock className="h-4 w-4 text-amber-400" />
           </div>
           <div className="tabular-nums mt-3 text-3xl font-semibold tracking-tight text-amber-400">
-            {lockedEscrowed} <span className="text-base font-normal text-[#8A8F98]">cr</span>
+            <AnimatedNumber value={lockedEscrowed} />{' '}
+            <span className="text-base font-normal text-[#8A8F98]">cr</span>
           </div>
           <div className="mt-2 text-[11px] text-[#5E626A]">
             Held in active upcoming bookings
@@ -134,7 +137,8 @@ export const WalletView: React.FC<WalletViewProps> = ({ state, activeMember }) =
             <ArrowDownLeft className="h-4 w-4 text-emerald-400" />
           </div>
           <div className="tabular-nums mt-3 text-3xl font-semibold tracking-tight text-emerald-400">
-            +{totalEarned} <span className="text-base font-normal text-[#8A8F98]">cr</span>
+            <AnimatedNumber value={totalEarned} prefix="+" />{' '}
+            <span className="text-base font-normal text-[#8A8F98]">cr</span>
           </div>
           <div className="mt-2 text-[11px] text-[#5E626A]">
             Credited after completed mentor sessions

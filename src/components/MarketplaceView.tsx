@@ -25,6 +25,7 @@ import {
   getCategoryColor,
   LEVEL_COLORS,
 } from '../utils/format';
+import { AnimatedNumber } from './AnimatedNumber';
 
 interface MarketplaceViewProps {
   offers: SkillOffer[];
@@ -170,7 +171,8 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
     <div className="space-y-6">
       {/* Hero Banner */}
       <section className="relative overflow-hidden rounded-2xl border border-white/[0.1] bg-gradient-to-b from-[#161822] to-[#121417] p-6 sm:p-7">
-        <div className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-[#5E6AD2]/15 blur-3xl" />
+        <div className="animate-aurora pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-[#5E6AD2]/20 blur-3xl" />
+        <div className="animate-aurora pointer-events-none absolute -bottom-24 left-1/3 h-48 w-48 rounded-full bg-purple-500/10 blur-3xl" />
         <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-2xl">
             <div className="flex flex-wrap items-center gap-2">
@@ -199,34 +201,34 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
                 Offers
               </div>
               <div className="tabular-nums mt-1 text-lg font-semibold text-[#F4F5F7]">
-                {offers.length}
+                <AnimatedNumber value={offers.length} />
               </div>
             </div>
-            <div className="rounded-xl border border-white/[0.08] bg-[#0B0C0E]/80 p-3">
+            <div className="rounded-xl border border-white/[0.08] bg-[#0B0C0E]/80 p-3 transition-colors hover:border-white/[0.16]">
               <div className="flex items-center gap-1.5 text-[11px] text-[#8A8F98]">
                 <CalendarClock className="h-3.5 w-3.5 text-emerald-400" />
                 Open Slots
               </div>
               <div className="tabular-nums mt-1 text-lg font-semibold text-emerald-400">
-                {totalOpenSlots}
+                <AnimatedNumber value={totalOpenSlots} />
               </div>
             </div>
-            <div className="rounded-xl border border-white/[0.08] bg-[#0B0C0E]/80 p-3">
+            <div className="rounded-xl border border-white/[0.08] bg-[#0B0C0E]/80 p-3 transition-colors hover:border-white/[0.16]">
               <div className="flex items-center gap-1.5 text-[11px] text-[#8A8F98]">
                 <Users className="h-3.5 w-3.5 text-amber-400" />
                 Mentors
               </div>
               <div className="tabular-nums mt-1 text-lg font-semibold text-[#F4F5F7]">
-                {members.length}
+                <AnimatedNumber value={members.length} />
               </div>
             </div>
-            <div className="rounded-xl border border-[#5E6AD2]/30 bg-[#5E6AD2]/10 p-3">
+            <div className="rounded-xl border border-[#5E6AD2]/30 bg-[#5E6AD2]/10 p-3 transition-colors hover:border-[#5E6AD2]/60">
               <div className="flex items-center gap-1.5 text-[11px] text-[#B8C0FF]">
                 <Coins className="h-3.5 w-3.5 text-[#8A94F8]" />
                 Your Balance
               </div>
               <div className="tabular-nums mt-1 text-lg font-semibold text-white">
-                {activeMember.balance} cr
+                <AnimatedNumber value={activeMember.balance} suffix=" cr" />
               </div>
             </div>
           </div>
@@ -402,7 +404,7 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {filteredOffers.map((offer) => {
+          {filteredOffers.map((offer, idx) => {
             const openSlots = getOpenSlotsForOffer(offer.id, slots, now);
             const isFullyBooked = openSlots.length === 0;
             const isOwnOffer = offer.mentorId === activeMember.id;
@@ -425,7 +427,17 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
             return (
               <article
                 key={offer.id}
-                className="group relative flex flex-col justify-between overflow-hidden rounded-xl border border-white/[0.08] bg-[#121417] p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-white/[0.18] hover:shadow-[0_12px_32px_-12px_rgba(94,106,210,0.28)]"
+                onMouseMove={(e) => {
+                  const rect = e.currentTarget.getBoundingClientRect();
+                  e.currentTarget.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+                  e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`);
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.setProperty('--mx', '-500px');
+                  e.currentTarget.style.setProperty('--my', '-500px');
+                }}
+                style={{ animationDelay: `${Math.min(idx * 35, 350)}ms` }}
+                className="spotlight-card animate-fade-slide-up group relative flex flex-col justify-between overflow-hidden rounded-xl border border-white/[0.08] bg-[#121417] p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-white/[0.2] hover:shadow-[0_12px_32px_-12px_rgba(94,106,210,0.32)]"
               >
                 {/* Subtle top hover glow line */}
                 <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#5E6AD2]/60 to-transparent opacity-0 transition-opacity duration-200 group-hover:opacity-100" />
@@ -552,7 +564,7 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
 
                   {/* Inline Validation Banner */}
                   {cardError && (
-                    <div className="flex items-start gap-1.5 rounded-lg border border-rose-500/20 bg-rose-500/10 px-2.5 py-2 text-[11px] text-rose-400">
+                    <div className="animate-shake flex items-start gap-1.5 rounded-lg border border-rose-500/20 bg-rose-500/10 px-2.5 py-2 text-[11px] text-rose-400">
                       <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                       <span>{cardError}</span>
                     </div>
@@ -577,7 +589,7 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
                         }));
                         onSelfBookingAttempt();
                       }}
-                      className="w-full rounded-lg border border-white/[0.1] bg-[#181B20] py-2 text-xs font-medium text-[#8A8F98] hover:border-white/[0.18] hover:text-[#F4F5F7] transition-colors"
+                      className="w-full rounded-lg border border-white/[0.1] bg-[#181B20] py-2 text-xs font-medium text-[#8A8F98] hover:border-white/[0.18] hover:text-[#F4F5F7] active:scale-[0.98] transition-all"
                     >
                       Your Offer
                     </button>
@@ -586,7 +598,7 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
                       type="button"
                       disabled={submittingOfferId === offer.id}
                       onClick={() => handleDirectBook(offer, activeSlotId)}
-                      className="w-full rounded-lg bg-[#5E6AD2] py-2 text-xs font-semibold text-white shadow-[0_0_20px_-6px_rgba(94,106,210,0.65)] hover:bg-[#6E7AE2] disabled:opacity-50 transition-all"
+                      className="btn-shimmer w-full rounded-lg bg-[#5E6AD2] py-2 text-xs font-semibold text-white shadow-[0_0_20px_-6px_rgba(94,106,210,0.65)] hover:bg-[#6E7AE2] active:scale-[0.98] disabled:opacity-50 transition-all"
                     >
                       {submittingOfferId === offer.id ? 'Booking...' : 'Book Session'}
                     </button>

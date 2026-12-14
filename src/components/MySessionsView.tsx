@@ -256,7 +256,7 @@ export const MySessionsView: React.FC<MySessionsViewProps> = ({
                       <button
                         type="button"
                         onClick={() => onCancelSession(session.id)}
-                        className="flex items-center gap-1.5 rounded-lg border border-rose-500/20 bg-rose-500/10 px-3 py-1.5 text-xs font-medium text-rose-400 hover:bg-rose-500/20 transition-colors"
+                        className="flex items-center gap-1.5 rounded-lg border border-rose-500/20 bg-rose-500/10 px-3 py-1.5 text-xs font-medium text-rose-400 hover:bg-rose-500/20 active:scale-95 transition-all"
                       >
                         <XCircle className="h-3.5 w-3.5" />
                         Cancel Session
@@ -283,7 +283,7 @@ export const MySessionsView: React.FC<MySessionsViewProps> = ({
                               }))
                             }
                             aria-label={`Rate ${star} stars`}
-                            className="p-0.5"
+                            className="p-0.5 transition-transform duration-150 hover:scale-125 active:scale-95"
                           >
                             <Star
                               className={`h-3.5 w-3.5 ${

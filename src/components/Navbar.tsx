@@ -8,6 +8,7 @@ import {
   Store,
 } from 'lucide-react';
 import { Member } from '../types/skillswap';
+import { AnimatedNumber } from './AnimatedNumber';
 
 export type ActiveTab = 'marketplace' | 'wallet' | 'sessions' | 'mentor';
 
@@ -85,7 +86,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   key={item.id}
                   type="button"
                   onClick={() => onTabChange(item.id)}
-                  className={`flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-medium transition-all duration-150 lg:flex-initial ${
+                  className={`flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-medium transition-all duration-150 active:scale-[0.97] lg:flex-initial ${
                     isActive
                       ? 'border border-white/[0.12] bg-white/[0.09] text-white shadow-sm'
                       : 'border border-transparent text-[#8A8F98] hover:bg-[#181B20] hover:text-[#F4F5F7]'
@@ -136,19 +137,19 @@ export const Navbar: React.FC<NavbarProps> = ({
               type="button"
               onClick={() => onTabChange('wallet')}
               title="View Credit Wallet"
-              className="tabular-nums flex items-center gap-1.5 rounded-lg border border-[#5E6AD2]/40 bg-[#5E6AD2]/15 px-2.5 py-1.5 text-xs font-semibold text-[#B8C0FF] hover:bg-[#5E6AD2]/25 hover:border-[#5E6AD2]/60 transition-all"
+              className="tabular-nums flex items-center gap-1.5 rounded-lg border border-[#5E6AD2]/40 bg-[#5E6AD2]/15 px-2.5 py-1.5 text-xs font-semibold text-[#B8C0FF] hover:bg-[#5E6AD2]/25 hover:border-[#5E6AD2]/60 active:scale-95 transition-all"
             >
               <Coins className="h-3.5 w-3.5 text-[#8A94F8]" />
-              <span>{activeMember.balance} cr</span>
+              <AnimatedNumber value={activeMember.balance} suffix=" cr" />
             </button>
 
             <button
               type="button"
               onClick={onResetDemo}
               title="Reset Demo Data"
-              className="flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#121417] px-2.5 py-1.5 text-xs font-medium text-[#8A8F98] hover:border-white/[0.16] hover:bg-[#181B20] hover:text-[#F4F5F7] transition-colors"
+              className="group flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#121417] px-2.5 py-1.5 text-xs font-medium text-[#8A8F98] hover:border-white/[0.16] hover:bg-[#181B20] hover:text-[#F4F5F7] active:scale-95 transition-all"
             >
-              <RotateCcw className="h-3.5 w-3.5" />
+              <RotateCcw className="h-3.5 w-3.5 transition-transform duration-500 group-hover:-rotate-180" />
               <span className="hidden sm:inline">Reset Demo</span>
             </button>
           </div>

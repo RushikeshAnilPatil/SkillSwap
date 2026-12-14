@@ -58,7 +58,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
       aria-modal="true"
       aria-labelledby="booking-modal-title"
     >
-      <div className="w-full max-w-lg rounded-xl border border-white/[0.12] bg-[#121417]">
+      <div className="animate-modal-in w-full max-w-lg rounded-xl border border-white/[0.12] bg-[#121417] shadow-2xl">
         {/* Header */}
         <div className="flex items-start justify-between border-b border-white/[0.08] p-5">
           <div>
@@ -179,7 +179,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
           </div>
 
           {inlineError && (
-            <div className="flex items-start gap-2 rounded-lg border border-rose-500/20 bg-rose-500/10 p-3 text-xs text-rose-400">
+            <div className="animate-shake flex items-start gap-2 rounded-lg border border-rose-500/20 bg-rose-500/10 p-3 text-xs text-rose-400">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
               <span>{inlineError}</span>
             </div>
@@ -191,7 +191,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg border border-white/[0.08] bg-[#0B0C0E] px-4 py-2 text-xs font-medium text-[#8A8F98] hover:border-white/[0.16] hover:text-[#F4F5F7]"
+            className="rounded-lg border border-white/[0.08] bg-[#0B0C0E] px-4 py-2 text-xs font-medium text-[#8A8F98] hover:border-white/[0.16] hover:text-[#F4F5F7] active:scale-95 transition-all"
           >
             Cancel
           </button>
@@ -199,7 +199,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
             type="button"
             onClick={handleBook}
             disabled={sortedSlots.length === 0 || submitting}
-            className="tabular-nums rounded-lg bg-[#5E6AD2] px-4 py-2 text-xs font-semibold text-white hover:bg-[#6E7AE2] disabled:cursor-not-allowed disabled:opacity-50 transition-colors"
+            className="btn-shimmer tabular-nums rounded-lg bg-[#5E6AD2] px-4 py-2 text-xs font-semibold text-white hover:bg-[#6E7AE2] active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 transition-all"
           >
             {submitting ? 'Booking...' : `Confirm Booking (${offer.creditCost} cr)`}
           </button>

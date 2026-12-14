@@ -11,5 +11,10 @@
   body {
     background-color: #0b0c0e;
     color: #f4f5f7;
+    background-image:
+      radial-gradient(ellipse 80% 45% at 50% -10%, rgba(94, 106, 210, 0.18), transparent),
+      radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.03) 1px, transparent 0);
+    background-size: 100% 100%, 24px 24px;
+    background-attachment: fixed;
   }
 }

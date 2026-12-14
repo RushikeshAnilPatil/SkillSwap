@@ -6,7 +6,6 @@ import {
   RotateCcw,
   Sparkles,
   Store,
-  UserCheck,
 } from 'lucide-react';
 import { Member } from '../types/skillswap';
 
@@ -56,19 +55,19 @@ export const Navbar: React.FC<NavbarProps> = ({
   ];
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#0B0C0E]/80 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#0B0C0E]/85 backdrop-blur-xl">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex min-h-[3.5rem] flex-wrap items-center justify-between gap-3 py-2">
           {/* Left: Brand Wordmark + Subtitle */}
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#5E6AD2] text-white">
+          <div className="flex items-center gap-3">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-[#5E6AD2] to-[#7B61FF] text-white shadow-[0_0_20px_rgba(94,106,210,0.45)] ring-1 ring-white/20">
               <Sparkles className="h-4 w-4" />
             </div>
             <div className="flex items-center gap-2">
               <h1 className="text-sm font-semibold tracking-tight text-[#F4F5F7]">
                 SkillSwap
               </h1>
-              <span className="hidden sm:inline-flex items-center rounded-md border border-white/[0.08] bg-[#121417] px-2 py-0.5 text-[11px] font-medium text-[#8A8F98]">
+              <span className="hidden sm:inline-flex items-center rounded-full border border-white/[0.08] bg-[#121417] px-2.5 py-0.5 text-[11px] font-medium text-[#8A8F98]">
                 Teach 1h · Learn 1h
               </span>
             </div>
@@ -77,7 +76,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Center: Segmented Tab Navigation */}
           <nav
             aria-label="Primary Navigation"
-            className="order-3 flex w-full items-center gap-1 overflow-x-auto rounded-lg border border-white/[0.08] bg-[#121417] p-1 lg:order-2 lg:w-auto"
+            className="order-3 flex w-full items-center gap-1 overflow-x-auto rounded-lg border border-white/[0.08] bg-[#121417]/90 p-1 lg:order-2 lg:w-auto"
           >
             {navItems.map((item) => {
               const isActive = activeTab === item.id;
@@ -86,9 +85,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                   key={item.id}
                   type="button"
                   onClick={() => onTabChange(item.id)}
-                  className={`flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-3 py-1 text-xs font-medium transition-colors lg:flex-initial ${
+                  className={`flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-medium transition-all duration-150 lg:flex-initial ${
                     isActive
-                      ? 'border border-white/[0.1] bg-white/[0.08] text-white'
+                      ? 'border border-white/[0.12] bg-white/[0.09] text-white shadow-sm'
                       : 'border border-transparent text-[#8A8F98] hover:bg-[#181B20] hover:text-[#F4F5F7]'
                   }`}
                 >
@@ -98,7 +97,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     <span
                       className={`tabular-nums rounded px-1.5 py-0.2 text-[10px] font-semibold leading-tight ${
                         isActive
-                          ? 'bg-[#5E6AD2]/30 text-[#B8C0FF]'
+                          ? 'bg-[#5E6AD2]/35 text-[#C7CEFF]'
                           : 'bg-white/[0.06] text-[#8A8F98]'
                       }`}
                     >
@@ -112,8 +111,10 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           {/* Right: Member Switcher + Credit Balance Pill + Reset Demo */}
           <div className="order-2 flex items-center gap-2 lg:order-3">
-            <div className="flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#121417] px-2.5 py-1 hover:border-white/[0.16] transition-colors">
-              <UserCheck className="h-3.5 w-3.5 shrink-0 text-[#5E6AD2]" />
+            <div className="flex items-center gap-2 rounded-lg border border-white/[0.08] bg-[#121417] px-2.5 py-1 hover:border-white/[0.16] transition-colors">
+              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gradient-to-br from-[#5E6AD2] to-purple-500 text-[10px] font-bold text-white">
+                {activeMember.avatarInitials}
+              </span>
               <label htmlFor="member-switcher" className="sr-only">
                 Active Demo Member
               </label>
@@ -135,9 +136,9 @@ export const Navbar: React.FC<NavbarProps> = ({
               type="button"
               onClick={() => onTabChange('wallet')}
               title="View Credit Wallet"
-              className="tabular-nums flex items-center gap-1.5 rounded-lg border border-[#5E6AD2]/40 bg-[#5E6AD2]/15 px-2.5 py-1 text-xs font-semibold text-[#B8C0FF] hover:bg-[#5E6AD2]/25 transition-colors"
+              className="tabular-nums flex items-center gap-1.5 rounded-lg border border-[#5E6AD2]/40 bg-[#5E6AD2]/15 px-2.5 py-1.5 text-xs font-semibold text-[#B8C0FF] hover:bg-[#5E6AD2]/25 hover:border-[#5E6AD2]/60 transition-all"
             >
-              <Coins className="h-3.5 w-3.5 text-[#7B86E8]" />
+              <Coins className="h-3.5 w-3.5 text-[#8A94F8]" />
               <span>{activeMember.balance} cr</span>
             </button>
 
@@ -145,7 +146,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               type="button"
               onClick={onResetDemo}
               title="Reset Demo Data"
-              className="flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#121417] px-2.5 py-1 text-xs font-medium text-[#8A8F98] hover:border-white/[0.16] hover:bg-[#181B20] hover:text-[#F4F5F7] transition-colors"
+              className="flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#121417] px-2.5 py-1.5 text-xs font-medium text-[#8A8F98] hover:border-white/[0.16] hover:bg-[#181B20] hover:text-[#F4F5F7] transition-colors"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">Reset Demo</span>

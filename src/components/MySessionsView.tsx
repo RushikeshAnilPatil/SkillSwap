@@ -208,8 +208,17 @@ export const MySessionsView: React.FC<MySessionsViewProps> = ({
                       {session.id}
                     </span>
                     <span
-                      className={`inline-flex items-center rounded-md border px-2 py-0.5 text-[11px] font-medium ${STATUS_BADGE[session.status]}`}
+                      className={`inline-flex items-center gap-1.5 rounded-md border px-2 py-0.5 text-[11px] font-medium ${STATUS_BADGE[session.status]}`}
                     >
+                      <span
+                        className={`h-1.5 w-1.5 rounded-full ${
+                          session.status === 'Booked'
+                            ? 'animate-pulse bg-amber-400'
+                            : session.status === 'Completed'
+                            ? 'bg-emerald-400'
+                            : 'bg-rose-400'
+                        }`}
+                      />
                       {session.status}
                     </span>
                     <span

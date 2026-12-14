@@ -96,12 +96,13 @@ export const WalletView: React.FC<WalletViewProps> = ({ state, activeMember }) =
     <div className="space-y-6">
       {/* 3 Equal-Height KPI Cards */}
       <section className="grid grid-cols-1 gap-4 md:grid-cols-3">
-        <div className="flex flex-col justify-between rounded-xl border border-[#5E6AD2]/30 bg-[#121417] p-5">
+        <div className="relative flex flex-col justify-between overflow-hidden rounded-xl border border-[#5E6AD2]/35 bg-gradient-to-b from-[#5E6AD2]/15 via-[#121417] to-[#121417] p-5">
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#7B86E8] to-transparent" />
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-[#8A8F98]">Available Credits</span>
-            <Coins className="h-4 w-4 text-[#7B86E8]" />
+            <span className="text-xs font-medium text-[#B8C0FF]">Available Credits</span>
+            <Coins className="h-4 w-4 text-[#8A94F8]" />
           </div>
-          <div className="tabular-nums mt-3 text-3xl font-semibold tracking-tight text-[#F4F5F7]">
+          <div className="tabular-nums mt-3 text-3xl font-semibold tracking-tight text-white">
             {activeMember.balance} <span className="text-base font-normal text-[#8A8F98]">cr</span>
           </div>
           <div className="tabular-nums mt-2 flex items-center gap-1.5 text-[11px] text-emerald-400">
@@ -112,7 +113,8 @@ export const WalletView: React.FC<WalletViewProps> = ({ state, activeMember }) =
           </div>
         </div>
 
-        <div className="flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#121417] p-5">
+        <div className="relative flex flex-col justify-between overflow-hidden rounded-xl border border-amber-500/20 bg-gradient-to-b from-amber-500/[0.08] via-[#121417] to-[#121417] p-5">
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-amber-400/70 to-transparent" />
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-[#8A8F98]">Locked / Escrowed</span>
             <Lock className="h-4 w-4 text-amber-400" />
@@ -125,7 +127,8 @@ export const WalletView: React.FC<WalletViewProps> = ({ state, activeMember }) =
           </div>
         </div>
 
-        <div className="flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#121417] p-5">
+        <div className="relative flex flex-col justify-between overflow-hidden rounded-xl border border-emerald-500/20 bg-gradient-to-b from-emerald-500/[0.08] via-[#121417] to-[#121417] p-5">
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/70 to-transparent" />
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-[#8A8F98]">Total Earned</span>
             <ArrowDownLeft className="h-4 w-4 text-emerald-400" />

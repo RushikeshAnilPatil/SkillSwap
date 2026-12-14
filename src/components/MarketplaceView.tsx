@@ -1,11 +1,14 @@
 import React, { useMemo, useState } from 'react';
 import {
   AlertCircle,
+  ArrowUpRight,
   CalendarClock,
   Coins,
+  Layers,
   Search,
   Sparkles,
   Star,
+  Users,
 } from 'lucide-react';
 import {
   BookingSession,
@@ -41,6 +44,14 @@ const LEVELS: ('All' | SkillLevel)[] = ['All', 'Beginner', 'Intermediate', 'Adva
 
 type SortOption = 'default' | 'cost_asc' | 'cost_desc' | 'rating_desc';
 
+const AVATAR_GRADIENTS = [
+  'from-[#5E6AD2] to-indigo-400',
+  'from-fuchsia-500 to-rose-400',
+  'from-emerald-500 to-teal-400',
+  'from-amber-500 to-orange-400',
+  'from-sky-500 to-cyan-400',
+];
+
 export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
   offers,
   slots,
@@ -69,13 +80,21 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
     return ['All', ...Array.from(set)];
   }, [offers]);
 
-  const memberInitialsMap = useMemo(() => {
-    const map: Record<string, string> = {};
-    for (const m of members) {
-      map[m.id] = m.avatarInitials;
-    }
+  const memberMetaMap = useMemo(() => {
+    const map: Record<string, { initials: string; gradient: string }> = {};
+    members.forEach((m, idx) => {
+      map[m.id] = {
+        initials: m.avatarInitials,
+        gradient: AVATAR_GRADIENTS[idx % AVATAR_GRADIENTS.length],
+      };
+    });
     return map;
   }, [members]);
+
+  const totalOpenSlots = useMemo(
+    () => slots.filter((s) => !s.isBooked && s.startTime > now).length,
+    [slots, now]
+  );
 
   const recommendedOffers = useMemo(() => {
     const bookedCategories = new Set(
@@ -149,47 +168,97 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
 
   return (
     <div className="space-y-6">
-      {/* Header + Search & Filter Bar */}
-      <section className="rounded-xl border border-white/[0.08] bg-[#121417] p-5">
-        <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-          <div>
-            <div className="flex flex-wrap items-center gap-2.5">
-              <h2 className="text-lg font-semibold tracking-tight text-[#F4F5F7]">
-                Skill Marketplace
-              </h2>
-              <span className="inline-flex items-center rounded-md border border-[#5E6AD2]/30 bg-[#5E6AD2]/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-[#9AA4F8]">
+      {/* Hero Banner */}
+      <section className="relative overflow-hidden rounded-2xl border border-white/[0.1] bg-gradient-to-b from-[#161822] to-[#121417] p-6 sm:p-7">
+        <div className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-[#5E6AD2]/15 blur-3xl" />
+        <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+          <div className="max-w-2xl">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#5E6AD2]/35 bg-[#5E6AD2]/15 px-2.5 py-0.5 text-[11px] font-medium text-[#B8C0FF]">
+                <Sparkles className="h-3 w-3" />
+                Zero-Fee Peer Exchange
+              </span>
+              <span className="inline-flex items-center rounded-full border border-white/[0.1] bg-[#0B0C0E]/80 px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#8A8F98]">
                 PW IOI Roll No: 2601040038
               </span>
             </div>
-            <p className="mt-1 text-xs text-[#8A8F98]">
-              Browse peer-taught sessions and exchange time credits. 100% open demo without sign-in.
+
+            <h2 className="mt-3 bg-gradient-to-r from-white via-[#F4F5F7] to-[#9AA4F8] bg-clip-text text-2xl font-bold tracking-tight text-transparent sm:text-3xl">
+              Learn what you need. Teach what you know.
+            </h2>
+            <p className="mt-2 text-xs leading-relaxed text-[#8A8F98] sm:text-sm">
+              Book 1-on-1 peer sessions using time credits. Every credit is tracked in a reconciled ledger with instant slot conflict checks and a fair 2-hour cancellation policy.
             </p>
+          </div>
+
+          {/* Live Platform Stats Strip */}
+          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-2 lg:min-w-[290px]">
+            <div className="rounded-xl border border-white/[0.08] bg-[#0B0C0E]/80 p-3">
+              <div className="flex items-center gap-1.5 text-[11px] text-[#8A8F98]">
+                <Layers className="h-3.5 w-3.5 text-[#7B86E8]" />
+                Offers
+              </div>
+              <div className="tabular-nums mt-1 text-lg font-semibold text-[#F4F5F7]">
+                {offers.length}
+              </div>
+            </div>
+            <div className="rounded-xl border border-white/[0.08] bg-[#0B0C0E]/80 p-3">
+              <div className="flex items-center gap-1.5 text-[11px] text-[#8A8F98]">
+                <CalendarClock className="h-3.5 w-3.5 text-emerald-400" />
+                Open Slots
+              </div>
+              <div className="tabular-nums mt-1 text-lg font-semibold text-emerald-400">
+                {totalOpenSlots}
+              </div>
+            </div>
+            <div className="rounded-xl border border-white/[0.08] bg-[#0B0C0E]/80 p-3">
+              <div className="flex items-center gap-1.5 text-[11px] text-[#8A8F98]">
+                <Users className="h-3.5 w-3.5 text-amber-400" />
+                Mentors
+              </div>
+              <div className="tabular-nums mt-1 text-lg font-semibold text-[#F4F5F7]">
+                {members.length}
+              </div>
+            </div>
+            <div className="rounded-xl border border-[#5E6AD2]/30 bg-[#5E6AD2]/10 p-3">
+              <div className="flex items-center gap-1.5 text-[11px] text-[#B8C0FF]">
+                <Coins className="h-3.5 w-3.5 text-[#8A94F8]" />
+                Your Balance
+              </div>
+              <div className="tabular-nums mt-1 text-lg font-semibold text-white">
+                {activeMember.balance} cr
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Search & Filter Toolbar */}
+      <section className="rounded-xl border border-white/[0.08] bg-[#121417] p-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/[0.06]">
+          <div className="flex flex-wrap items-center gap-1.5">
+            {categories.map((cat) => {
+              const active = selectedCategory === cat;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setSelectedCategory(cat as 'All' | SkillCategory)}
+                  className={`rounded-md border px-2.5 py-1 text-xs font-medium transition-all ${
+                    active
+                      ? 'border-[#5E6AD2]/60 bg-[#5E6AD2]/20 text-[#C7CEFF] shadow-[0_0_12px_rgba(94,106,210,0.25)]'
+                      : 'border-white/[0.08] bg-[#0B0C0E] text-[#8A8F98] hover:border-white/[0.16] hover:text-[#F4F5F7]'
+                  }`}
+                >
+                  {cat === 'All' ? 'All Categories' : cat}
+                </button>
+              );
+            })}
           </div>
           <div className="tabular-nums text-xs text-[#8A8F98]">
             Showing <span className="font-semibold text-[#F4F5F7]">{filteredOffers.length}</span> of{' '}
             <span className="font-semibold text-[#F4F5F7]">{offers.length}</span> offers
           </div>
-        </div>
-
-        {/* Category Pills */}
-        <div className="mt-4 flex flex-wrap items-center gap-1.5">
-          {categories.map((cat) => {
-            const active = selectedCategory === cat;
-            return (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setSelectedCategory(cat as 'All' | SkillCategory)}
-                className={`rounded-md border px-2.5 py-1 text-xs font-medium transition-colors ${
-                  active
-                    ? 'border-[#5E6AD2]/50 bg-[#5E6AD2]/20 text-[#B8C0FF]'
-                    : 'border-white/[0.08] bg-[#0B0C0E] text-[#8A8F98] hover:border-white/[0.16] hover:text-[#F4F5F7]'
-                }`}
-              >
-                {cat === 'All' ? 'All Categories' : cat}
-              </button>
-            );
-          })}
         </div>
 
         {/* Search, Category Select, Level & Sort */}
@@ -269,9 +338,9 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
         searchQuery === '' &&
         selectedCategory === 'All' &&
         selectedLevel === 'All' && (
-          <section className="rounded-xl border border-[#5E6AD2]/25 bg-[#121417] p-4">
+          <section className="rounded-xl border border-[#5E6AD2]/25 bg-gradient-to-r from-[#5E6AD2]/[0.07] via-[#121417] to-[#121417] p-4">
             <div className="mb-3 flex items-center gap-2">
-              <Sparkles className="h-3.5 w-3.5 text-[#7B86E8]" />
+              <Sparkles className="h-3.5 w-3.5 text-[#8A94F8]" />
               <h3 className="text-xs font-semibold tracking-tight text-[#F4F5F7]">
                 Recommended for {activeMember.name}
               </h3>
@@ -283,7 +352,7 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
                 return (
                   <div
                     key={`rec-${offer.id}`}
-                    className="flex items-center justify-between gap-3 rounded-lg border border-white/[0.08] bg-[#0B0C0E] p-3 hover:border-white/[0.16] transition-colors"
+                    className="group flex items-center justify-between gap-3 rounded-lg border border-white/[0.08] bg-[#0B0C0E]/90 p-3 hover:border-[#5E6AD2]/40 transition-all"
                   >
                     <div className="min-w-0">
                       <p className="truncate text-xs font-semibold text-[#F4F5F7]">
@@ -297,9 +366,10 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
                     <button
                       type="button"
                       onClick={() => onSelectOfferToBook(offer)}
-                      className="shrink-0 rounded-md bg-[#5E6AD2] px-2.5 py-1 text-xs font-medium text-white hover:bg-[#6E7AE2] transition-colors"
+                      className="flex shrink-0 items-center gap-1 rounded-md bg-[#5E6AD2] px-2.5 py-1 text-xs font-medium text-white hover:bg-[#6E7AE2] transition-colors"
                     >
                       Book
+                      <ArrowUpRight className="h-3 w-3" />
                     </button>
                   </div>
                 );
@@ -343,19 +413,23 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
                 ? selectedSlotByOffer[offer.id]
                 : openSlots[0]?.id ?? '';
             const cardError = cardErrors[offer.id];
-            const initials =
-              memberInitialsMap[offer.mentorId] ??
-              offer.mentorName
+            const meta = memberMetaMap[offer.mentorId] ?? {
+              initials: offer.mentorName
                 .split(' ')
                 .map((p) => p[0])
                 .join('')
-                .slice(0, 2);
+                .slice(0, 2),
+              gradient: AVATAR_GRADIENTS[0],
+            };
 
             return (
               <article
                 key={offer.id}
-                className="flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#121417] p-5 transition-colors hover:border-white/[0.16]"
+                className="group relative flex flex-col justify-between overflow-hidden rounded-xl border border-white/[0.08] bg-[#121417] p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-white/[0.18] hover:shadow-[0_12px_32px_-12px_rgba(94,106,210,0.28)]"
               >
+                {/* Subtle top hover glow line */}
+                <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#5E6AD2]/60 to-transparent opacity-0 transition-opacity duration-200 group-hover:opacity-100" />
+
                 <div>
                   {/* Top Meta Row: Category + Level + Credit Rate */}
                   <div className="flex flex-wrap items-center justify-between gap-2">
@@ -372,8 +446,8 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
                       </span>
                     </div>
 
-                    <div className="tabular-nums flex items-center gap-1 rounded-md border border-white/[0.08] bg-[#0B0C0E] px-2 py-0.5 text-[11px] font-semibold text-[#F4F5F7]">
-                      <Coins className="h-3 w-3 text-[#7B86E8]" />
+                    <div className="tabular-nums flex items-center gap-1 rounded-md border border-[#5E6AD2]/25 bg-[#5E6AD2]/10 px-2 py-0.5 text-[11px] font-semibold text-[#C7CEFF]">
+                      <Coins className="h-3 w-3 text-[#8A94F8]" />
                       <span>{offer.creditCost} cr</span>
                       <span className="text-[#5E626A]">·</span>
                       <span className="text-[#8A8F98]">{offer.durationMinutes}m</span>
@@ -381,7 +455,7 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
                   </div>
 
                   {/* Title & Description */}
-                  <h3 className="mt-3 text-base font-semibold tracking-tight text-[#F4F5F7] leading-snug">
+                  <h3 className="mt-3.5 text-base font-semibold tracking-tight text-[#F4F5F7] leading-snug">
                     {offer.title}
                   </h3>
                   <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#8A8F98]">
@@ -389,10 +463,12 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
                   </p>
 
                   {/* Mentor Row + Rating */}
-                  <div className="mt-3.5 flex items-center justify-between">
+                  <div className="mt-4 flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <span className="flex h-6 w-6 items-center justify-center rounded-full border border-white/[0.1] bg-[#181B20] text-[10px] font-semibold text-[#F4F5F7]">
-                        {initials}
+                      <span
+                        className={`flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br ${meta.gradient} text-[10px] font-bold text-white ring-1 ring-white/15`}
+                      >
+                        {meta.initials}
                       </span>
                       <span className="text-xs font-medium text-[#F4F5F7]">
                         {offer.mentorName}
@@ -419,14 +495,14 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
                 </div>
 
                 {/* Slot Chips + Action Footer */}
-                <div className="mt-4 border-t border-white/[0.06] pt-3.5 space-y-3">
+                <div className="mt-4 space-y-3 border-t border-white/[0.06] pt-3.5">
                   <div className="flex items-center justify-between text-[11px]">
                     {isFullyBooked ? (
                       <span className="inline-flex items-center rounded-md border border-rose-500/20 bg-rose-500/10 px-2 py-0.5 font-medium text-rose-400">
                         Fully Booked
                       </span>
                     ) : (
-                      <span className="tabular-nums inline-flex items-center gap-1 text-emerald-400 font-medium">
+                      <span className="tabular-nums inline-flex items-center gap-1 font-medium text-emerald-400">
                         <CalendarClock className="h-3 w-3" />
                         {openSlots.length} open slot{openSlots.length === 1 ? '' : 's'}
                       </span>
@@ -461,10 +537,10 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
                                 return next;
                               });
                             }}
-                            className={`tabular-nums rounded-md border px-2 py-1 text-[11px] font-medium transition-colors ${
+                            className={`tabular-nums rounded-md border px-2 py-1 text-[11px] font-medium transition-all ${
                               isSelected
-                                ? 'border-[#5E6AD2] bg-[#5E6AD2] text-white'
-                                : 'border-white/[0.1] bg-[#0B0C0E] text-[#8A8F98] hover:border-white/[0.2] hover:text-[#F4F5F7]'
+                                ? 'border-[#5E6AD2] bg-[#5E6AD2] text-white shadow-[0_0_12px_rgba(94,106,210,0.4)]'
+                                : 'border-white/[0.1] bg-[#0B0C0E] text-[#8A8F98] hover:border-white/[0.22] hover:text-[#F4F5F7]'
                             }`}
                           >
                             {formatShortSlot(slot.startTime)}
@@ -477,7 +553,7 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
                   {/* Inline Validation Banner */}
                   {cardError && (
                     <div className="flex items-start gap-1.5 rounded-lg border border-rose-500/20 bg-rose-500/10 px-2.5 py-2 text-[11px] text-rose-400">
-                      <AlertCircle className="h-3.5 w-3.5 mt-0.5 shrink-0" />
+                      <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                       <span>{cardError}</span>
                     </div>
                   )}
@@ -501,7 +577,7 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
                         }));
                         onSelfBookingAttempt();
                       }}
-                      className="w-full rounded-lg border border-white/[0.1] bg-[#181B20] py-2 text-xs font-medium text-[#8A8F98] hover:border-white/[0.16] hover:text-[#F4F5F7] transition-colors"
+                      className="w-full rounded-lg border border-white/[0.1] bg-[#181B20] py-2 text-xs font-medium text-[#8A8F98] hover:border-white/[0.18] hover:text-[#F4F5F7] transition-colors"
                     >
                       Your Offer
                     </button>
@@ -510,7 +586,7 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
                       type="button"
                       disabled={submittingOfferId === offer.id}
                       onClick={() => handleDirectBook(offer, activeSlotId)}
-                      className="w-full rounded-lg bg-[#5E6AD2] py-2 text-xs font-semibold text-white hover:bg-[#6E7AE2] disabled:opacity-50 transition-colors"
+                      className="w-full rounded-lg bg-[#5E6AD2] py-2 text-xs font-semibold text-white shadow-[0_0_20px_-6px_rgba(94,106,210,0.65)] hover:bg-[#6E7AE2] disabled:opacity-50 transition-all"
                     >
                       {submittingOfferId === offer.id ? 'Booking...' : 'Book Session'}
                     </button>
